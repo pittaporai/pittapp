@@ -370,15 +370,18 @@
       <p class="menu-section">Lançamento</p>
       <button id="menu-btn-lancar" class="active" onclick="irParaView('lancar')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M21 12h-5a2 2 0 0 0 0 4h5z"/><path d="M8 11v4M6 13h4"/></svg>Lançamento</button>
       <button id="menu-btn-ativos" onclick="irParaView('ativos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 5-5"/><path d="M17 4h4M19 2v4"/></svg>Lançar Investimentos</button>
+      <button id="menu-btn-lancar-cripto" onclick="irParaView('lancar-cripto')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h3.2a1.7 1.7 0 0 1 0 3.5H9.5h3.7a1.8 1.8 0 0 1 0 3.5H9.5M9.5 8.5v7M11.5 7v1.5M11.5 15.5V17"/></svg>Lançar Cripto</button>
       <button id="menu-btn-treinos" onclick="irParaView('treinos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/><path d="M12 3v3M10.5 4.5h3"/></svg>Lançar Treinos</button>
 
       <p class="menu-section">Histórico</p>
       <button id="menu-btn-lancamentos" onclick="irParaView('lancamentos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M21 12h-5a2 2 0 0 0 0 4h5z"/></svg>Histórico Lançamentos</button>
       <button id="menu-btn-historico" onclick="irParaView('historico')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Histórico Investimentos</button>
+      <button id="menu-btn-historico-cripto" onclick="irParaView('historico-cripto')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h3.2a1.7 1.7 0 0 1 0 3.5H9.5h3.7a1.8 1.8 0 0 1 0 3.5H9.5M9.5 8.5v7M11.5 7v1.5M11.5 15.5V17"/></svg>Histórico Cripto</button>
       <button id="menu-btn-historico-treinos" onclick="irParaView('historico-treinos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>Histórico Treinos</button>
 
       <p class="menu-section">Ajustes</p>
       <button id="menu-btn-ajustes" onclick="irParaView('ajustes')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar FIIs e Ações</button>
+      <button id="menu-btn-ajustes-cripto" onclick="irParaView('ajustes-cripto')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h3.2a1.7 1.7 0 0 1 0 3.5H9.5h3.7a1.8 1.8 0 0 1 0 3.5H9.5M9.5 8.5v7M11.5 7v1.5M11.5 15.5V17"/></svg>Editar Criptos</button>
       <button id="menu-btn-ajustes-grupos" onclick="irParaView('ajustes-grupos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Editar Grupos</button>
       <button id="menu-btn-ajustes-bancos" onclick="irParaView('ajustes-bancos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>Editar Bancos</button>
     </nav>
@@ -497,6 +500,48 @@
       <button class="excluir" id="btn-excluir-detalhe-ativo" onclick="excluirAtivo()">Excluir lançamento</button>
       <p class="link-sutil" onclick="fecharDetalheAtivo()">Cancelar</p>
       <div id="msg-detalhe-ativo"></div>
+    </div>
+  </div>
+
+  <div id="detalhe-cripto-overlay" class="detalhe-overlay" onclick="fecharDetalheCripto()"></div>
+  <div id="detalhe-cripto-sheet" class="detalhe-sheet">
+    <div class="card">
+      <h1>Editar lançamento</h1>
+      <p class="sub">Cripto — altere os campos e salve, ou exclua.</p>
+
+      <div class="field">
+        <label>Data</label>
+        <input id="dc-data" type="date" />
+      </div>
+      <div class="field">
+        <label>Tipo</label>
+        <select id="dc-tipo">
+          <option value="Compra">Compra</option>
+          <option value="Venda">Venda</option>
+          <option value="Taxa">Taxa</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Cripto</label>
+        <select id="dc-moeda"></select>
+      </div>
+      <div class="field">
+        <label>Valor (R$)</label>
+        <input id="dc-valor" type="text" inputmode="decimal" />
+      </div>
+      <div class="field">
+        <label>Quantidade</label>
+        <input id="dc-qtd" type="text" inputmode="decimal" />
+      </div>
+      <div class="field">
+        <label>Observação (opcional)</label>
+        <input id="dc-obs" type="text" />
+      </div>
+
+      <button class="submit" id="btn-salvar-detalhe-cripto" onclick="salvarEdicaoCripto()">Salvar alterações</button>
+      <button class="excluir" id="btn-excluir-detalhe-cripto" onclick="excluirCripto()">Excluir lançamento</button>
+      <p class="link-sutil" onclick="fecharDetalheCripto()">Cancelar</p>
+      <div id="msg-detalhe-cripto"></div>
     </div>
   </div>
 
@@ -1250,6 +1295,13 @@
         </div>
       </div>
 
+      <div class="moeda-grupo pos-clic" id="pos-cripto-wrap" onclick="selecionarPizza('cripto')" style="margin-bottom:10px;">
+        <div class="moeda-total-linha">
+          <span>Cripto</span>
+          <span id="pos-total-cripto">...</span>
+        </div>
+      </div>
+
       <div id="pos-saldo-contas"></div>
       </div>
       <div class="pos-topo-dir" id="pos-pizza-wrap">
@@ -1282,6 +1334,11 @@
           </div>
           <p class="r-hint" id="pos-ativo-hint"></p>
         </div>
+
+        <p class="chart-titulo laranja" style="margin-top:26px;">Cripto</p>
+        <div class="destaque-sub" id="pos-cripto-cards" style="margin:8px 0 12px;"></div>
+        <div id="pos-cripto-tabela"></div>
+        <p class="r-hint">PM = (compras + taxas em R$) ÷ (quantidade comprada − quantidade das taxas) · Mercado = cotação em R$ · Posição = quantidade × Mercado · Quantidade = compras − taxas − vendas · TIR anualizada, tratando a posição atual como venda hoje. Cotações da aba Cripto da planilha, atualizadas todo dia às 19h.</p>
 
         <p class="chart-titulo laranja" style="margin-top:26px;">Evolução do patrimônio</p>
         <div style="position:relative;height:280px;margin-top:8px;"><canvas id="pos-chart-patrimonio"></canvas></div>
@@ -1349,6 +1406,111 @@
       </div>
       <button class="submit" onclick="cadastrarTicker()">Cadastrar</button>
       <div id="msg-ajustes"></div>
+    </div>
+  </div>
+
+  <div id="view-lancar-cripto" class="view">
+    <div class="card">
+      <h1>PittApp</h1>
+      <p class="sub">Lançar Cripto</p>
+
+      <div class="field">
+        <label>Data</label>
+        <input id="data-cripto" type="date" />
+      </div>
+
+      <div class="field">
+        <label>Tipo</label>
+        <select id="cripto-tipo">
+          <option value="Compra">Compra</option>
+          <option value="Venda">Venda</option>
+          <option value="Taxa">Taxa</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Cripto</label>
+        <select id="cripto-moeda"></select>
+      </div>
+
+      <div class="field">
+        <label>Valor (R$)</label>
+        <input id="cripto-valor" type="text" inputmode="decimal" placeholder="Ex: 2000,00" />
+      </div>
+
+      <div class="field">
+        <label>Quantidade (até 8 casas)</label>
+        <input id="cripto-qtd" type="text" inputmode="decimal" placeholder="Ex: 0,00605321" />
+      </div>
+
+      <div class="field">
+        <label>Observação (opcional)</label>
+        <input id="cripto-obs" type="text" placeholder="Ex: Aporte mensal" />
+      </div>
+
+      <button class="submit" id="btn-salvar-cripto" onclick="salvarCripto()">Salvar</button>
+      <div id="msg-cripto"></div>
+      <p class="r-hint">Compra e Taxa entram no custo (R$); a quantidade da Taxa é descontada da quantidade da cripto. Venda reduz a quantidade.</p>
+    </div>
+  </div>
+
+  <div id="view-historico-cripto" class="view">
+    <div class="card">
+      <h1>PittApp</h1>
+      <p class="sub">Histórico Cripto</p>
+
+      <div class="field">
+        <input id="hc-texto" type="text" placeholder="Buscar por cripto ou observação..." oninput="filtrarHistoricoCripto()" />
+      </div>
+
+      <div class="lf-row">
+        <div class="field">
+          <label>De</label>
+          <input id="hc-data-de" type="date" onchange="carregarHistoricoCripto()" />
+        </div>
+        <div class="field">
+          <label>Até</label>
+          <input id="hc-data-ate" type="date" onchange="carregarHistoricoCripto()" />
+        </div>
+      </div>
+
+      <div class="lf-row">
+        <div class="field">
+          <label>Tipo</label>
+          <select id="hc-tipo" onchange="carregarHistoricoCripto()">
+            <option value="">Todos</option>
+            <option value="Compra">Compra</option>
+            <option value="Venda">Venda</option>
+            <option value="Taxa">Taxa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Cripto</label>
+          <select id="hc-moeda" onchange="carregarHistoricoCripto()"><option value="">Todas</option></select>
+        </div>
+      </div>
+
+      <div id="hc-lista"></div>
+      <p class="r-hint" id="hc-count"></p>
+    </div>
+  </div>
+
+  <div id="view-ajustes-cripto" class="view">
+    <div class="card">
+      <h1>PittApp</h1>
+      <p class="sub">Editar Criptos</p>
+
+      <p class="subhead-mini">Criptos cadastradas</p>
+      <div id="ajustes-cripto-lista"></div>
+
+      <p class="subhead-mini">Cadastrar nova</p>
+      <div class="field">
+        <label>Nome (igual à coluna "Cripto" da planilha)</label>
+        <input id="nova-cripto-nome" type="text" placeholder="Ex: Bitcoin" />
+      </div>
+      <button class="submit" onclick="cadastrarCripto()">Cadastrar</button>
+      <div id="msg-ajustes-cripto"></div>
+      <p class="r-hint">A cotação em R$ vem da aba Cripto da planilha, todo dia às 19h (horário de Brasília). O nome precisa ser idêntico ao da planilha. Criptos marcadas como encerradas saem da posição e da cotação.</p>
     </div>
   </div>
 
@@ -1532,6 +1694,9 @@ function irParaView(nome){
   document.getElementById('menu-btn-ativos').classList.toggle('active', nome === 'ativos');
   document.getElementById('menu-btn-posicao').classList.toggle('active', nome === 'posicao');
   document.getElementById('menu-btn-historico').classList.toggle('active', nome === 'historico');
+  document.getElementById('menu-btn-lancar-cripto').classList.toggle('active', nome === 'lancar-cripto');
+  document.getElementById('menu-btn-historico-cripto').classList.toggle('active', nome === 'historico-cripto');
+  document.getElementById('menu-btn-ajustes-cripto').classList.toggle('active', nome === 'ajustes-cripto');
   document.getElementById('menu-btn-historico-treinos').classList.toggle('active', nome === 'historico-treinos');
   document.getElementById('menu-btn-ajustes').classList.toggle('active', nome === 'ajustes');
   document.getElementById('menu-btn-ajustes-grupos').classList.toggle('active', nome === 'ajustes-grupos');
@@ -1562,6 +1727,15 @@ function irParaView(nome){
   }
   if(nome === 'posicao'){
     carregarPosicao();
+  }
+  if(nome === 'lancar-cripto'){
+    prepararFormCripto();
+  }
+  if(nome === 'historico-cripto'){
+    carregarHistoricoCripto();
+  }
+  if(nome === 'ajustes-cripto'){
+    carregarAjustesCripto();
   }
   if(nome === 'historico' && !historicoCarregado){
     carregarHistorico();
@@ -1955,7 +2129,7 @@ async function carregarResumo(){
   gruposEl.innerHTML = '';
 
   const { data: contas, error: e1 } = await sb.from('contas').select('id, nome, ordem, grupo_resumo').eq('ativa', true).not('grupo_resumo', 'is', null).neq('titular', 'Michelle').order('ordem');
-  const [cotacoes, posicaoAtivos, btgMichelleAberto] = await Promise.all([buscarCotacoes(), calcularPosicaoAtivos(), calcularTotalBtgMichelleAberto()]);
+  const [cotacoes, posicaoAtivos, btgMichelleAberto, posCr] = await Promise.all([buscarCotacoes(), calcularPosicaoAtivos(), calcularTotalBtgMichelleAberto(), calcularPosicaoCripto('Matheus')]);
 
   // O Supabase limita cada consulta a 1000 linhas por padrão — com o histórico
   // completo migrado (5800+ lançamentos), é preciso buscar em páginas até
@@ -2017,6 +2191,7 @@ async function carregarResumo(){
     // FIIs e Ações em linhas separadas e clicáveis: abrem a pizza por ativo (igual à aba Investimentos).
     gruposMap['Investimentos'].push({ conta: 'FIIs', moeda: 'BRL', saldo: posicaoAtivos.totalFiis, pizzaModo: 'fiis' });
     gruposMap['Investimentos'].push({ conta: 'Ações', moeda: 'BRL', saldo: posicaoAtivos.totalAcoes, pizzaModo: 'acoes' });
+    if(posCr && !posCr.erro && posCr.total > 0) gruposMap['Investimentos'].push({ conta: 'Cripto', moeda: 'BRL', saldo: posCr.total, pizzaModo: 'cripto' });
     // Saldo Investimento: caixa dentro da carteira (aportes ainda não aplicados em
     // ativo + rendimentos). Sem ele o patrimônio de Investimentos fica subestimado.
     const saldoInvest = await calcularSaldoInvestimento();
@@ -2122,10 +2297,12 @@ async function carregarResumo(){
         { label: 'FIIs', v: posicaoAtivos.erro ? 0 : posicaoAtivos.totalFiis },
         { label: 'Ações', v: posicaoAtivos.erro ? 0 : posicaoAtivos.totalAcoes },
         { label: 'Renda Fixa', v: pzRf },
+        { label: 'Cripto', v: (posCr && !posCr.erro) ? posCr.total : 0 },
         { label: 'Exterior', v: pzExt }
       ],
       fiis: posicaoAtivos.erro ? [] : ativosPz(posicaoAtivos.fiis),
-      acoes: posicaoAtivos.erro ? [] : ativosPz(posicaoAtivos.acoes)
+      acoes: posicaoAtivos.erro ? [] : ativosPz(posicaoAtivos.acoes),
+      cripto: itensPizzaCripto(posCr)
     }
   };
   renderizarPizzaResumoMatheus();
@@ -2187,8 +2364,8 @@ function renderizarPizzaResumoMatheus(){
   if(!rsPizzaMatheus) return;
   const modo = rsPizzaMatheus.modo;
   const tit = document.getElementById('rs-pizza-titulo-matheus');
-  if(tit) tit.textContent = modo === 'fiis' ? 'FIIs — por ativo' : (modo === 'acoes' ? 'Ações — por ativo' : 'Composição do patrimônio');
-  ['fiis', 'acoes'].forEach(m => {
+  if(tit) tit.textContent = modo === 'fiis' ? 'FIIs — por ativo' : (modo === 'acoes' ? 'Ações — por ativo' : (modo === 'cripto' ? 'Cripto — por moeda' : 'Composição do patrimônio'));
+  ['fiis', 'acoes', 'cripto'].forEach(m => {
     const el = document.getElementById('rs-linha-' + m);
     if(el) el.classList.toggle('pos-linha-sel', modo === m);
   });
@@ -5166,10 +5343,13 @@ async function carregarPosicao(){
   const saldoContasEl = document.getElementById('pos-saldo-contas');
   saldoContasEl.innerHTML = '';
 
-  const [posicao, saldoDados] = await Promise.all([
+  const [posicao, saldoDados, posCr] = await Promise.all([
     calcularPosicaoAtivos(ehMichelle() ? 'Michelle' : 'Matheus'),
-    ehMichelle() ? calcularSaldoInvestimentoMichelle() : calcularSaldoInvestimento()
+    ehMichelle() ? calcularSaldoInvestimentoMichelle() : calcularSaldoInvestimento(),
+    ehMichelle() ? Promise.resolve(null) : calcularPosicaoCripto('Matheus')
   ]);
+  posCripto = posCr;
+  const totalCripto = (posCr && !posCr.erro) ? posCr.total : 0;
   const saldoInvestimento = ehMichelle() ? saldoDados.total : saldoDados;
   if(ehMichelle() && saldoDados.contas.length){
     saldoContasEl.innerHTML = '<div class="moeda-grupo" style="margin-bottom:10px;">' + saldoDados.contas.map(c =>
@@ -5193,7 +5373,7 @@ async function carregarPosicao(){
   const semCotacao = [...fiis, ...acoes].filter(p => p.quantidade > 0 && !(p.cotacaoAtual > 0)).map(p => p.ticker);
 
   // Patrimônio = valor de mercado de FIIs/Ações + Saldo Investimento (caixa na carteira).
-  totalEl.textContent = fmtR$(patrimonioTotal + saldoInvestimento);
+  totalEl.textContent = fmtR$(patrimonioTotal + saldoInvestimento + totalCripto);
 
   const secMatheus = document.getElementById('pos-secoes-matheus');
   if(secMatheus){
@@ -5202,6 +5382,7 @@ async function carregarPosicao(){
     if(pizzaWrap) pizzaWrap.style.display = ehMichelle() ? 'none' : '';
     if(!ehMichelle()){
       renderizarTabelaPosicao(posicao);
+      renderizarSecaoCripto();
       posLancsPromise = buscarLancsPat();
       posLancsPromise.catch(() => {});
       carregarPizzaPatrimonio(posicao, saldoInvestimento).catch(e => console.warn('Pizza:', e.message));
@@ -5213,6 +5394,9 @@ async function carregarPosicao(){
   const acoesWrap = document.getElementById('pos-acoes-wrap');
   if(fiisWrap) fiisWrap.style.display = ehMichelle() ? 'none' : '';
   if(acoesWrap) acoesWrap.style.display = ehMichelle() ? 'none' : '';
+  const criptoWrap = document.getElementById('pos-cripto-wrap');
+  if(criptoWrap) criptoWrap.style.display = ehMichelle() ? 'none' : '';
+  document.getElementById('pos-total-cripto').textContent = fmtR$(totalCripto);
   document.getElementById('pos-total-fiis').textContent = fmtR$(totalFiis);
   document.getElementById('pos-total-acoes').textContent = fmtR$(totalAcoes);
   const avisoCot = semCotacao.length
@@ -5516,7 +5700,8 @@ async function carregarEvolucaoPatrimonio(posicao){
   }
   pontos.push({ label: 'Hoje', cut: Infinity, key: null });
 
-  const caixa = [], rfSerie = [], fiisSerie = [], acoesSerie = [];
+  const caixa = [], rfSerie = [], fiisSerie = [], acoesSerie = [], criptoSerie = [];
+  const lancsCripto = (posCripto && !posCripto.erro) ? posCripto.lancs : [];
   pontos.forEach(pt => {
     const taxa = m => (m === 'BRL' || !m) ? 1 : (pt.key ? taxaCasaMes(m, pt.key, cotMensais, config) : (cotHoje[m] != null ? cotHoje[m] : 1));
     let cx = 0, rf = 0, ext = 0;
@@ -5565,11 +5750,31 @@ async function carregarEvolucaoPatrimonio(posicao){
     // Caixa líquido leva junto o exterior (Nomad/Wise/BTG Internacional) e o caixa dentro da carteira.
     caixa.push(Math.round(cx + ext + saldoInv));
     rfSerie.push(Math.round(rf));
+    // Cripto: a custo nos meses passados (quantidade × PM até o ponto) e a mercado hoje.
+    let criptoVal = 0;
+    if(pt.key === null){
+      criptoVal = (posCripto && !posCripto.erro) ? posCripto.total : 0;
+    } else {
+      const pc = {};
+      lancsCripto.forEach(l => {
+        if(new Date(l.data_hora).getTime() >= pt.cut) return;
+        const x = pc[l.cripto] || (pc[l.cripto] = { qc: 0, qt: 0, qv: 0, vc: 0 });
+        const q = Number(l.quantidade || 0), v = Number(l.valor || 0);
+        if(l.tipo === 'Compra'){ x.qc += q; x.vc += v; }
+        else if(l.tipo === 'Taxa'){ x.qt += q; x.vc += v; }
+        else if(l.tipo === 'Venda'){ x.qv += q; }
+      });
+      Object.values(pc).forEach(x => {
+        const q = x.qc - x.qt - x.qv, liq = x.qc - x.qt;
+        if(q > 0 && liq > 0) criptoVal += q * (x.vc / liq);
+      });
+    }
+    criptoSerie.push(Math.round(criptoVal));
     fiisSerie.push(Math.round(fiisVal));
     acoesSerie.push(Math.round(acoesVal));
   });
   const fiisAcoesSerie = fiisSerie.map((v, i) => v + acoesSerie[i]);
-  const total = caixa.map((v, i) => v + rfSerie[i] + fiisAcoesSerie[i]);
+  const total = caixa.map((v, i) => v + rfSerie[i] + fiisAcoesSerie[i] + criptoSerie[i]);
 
   const fmtK = v => {
     if(v === null || v === undefined) return '';
@@ -5586,7 +5791,8 @@ async function carregarEvolucaoPatrimonio(posicao){
     posChartPatrimonio.data.datasets[0].data = caixa;
     posChartPatrimonio.data.datasets[1].data = rfSerie;
     posChartPatrimonio.data.datasets[2].data = fiisAcoesSerie;
-    posChartPatrimonio.data.datasets[3].data = total;
+    posChartPatrimonio.data.datasets[3].data = criptoSerie;
+    posChartPatrimonio.data.datasets[4].data = total;
     posChartPatrimonio.options.scales.y.suggestedMax = maxTot * 1.12;
     posChartPatrimonio.update();
   } else {
@@ -5598,6 +5804,7 @@ async function carregarEvolucaoPatrimonio(posicao){
           { label: 'Caixa líquido', data: caixa, backgroundColor: '#E8622C', stack: 'pat', datalabels: { color: '#fff', anchor: 'center', align: 'center', display: 'auto', formatter: fmtK } },
           { label: 'Renda Fixa', data: rfSerie, backgroundColor: '#B5654A', stack: 'pat', datalabels: { color: '#fff', anchor: 'center', align: 'center', display: 'auto', formatter: fmtK } },
           { label: 'FIIs e Ações', data: fiisAcoesSerie, backgroundColor: '#7A3B4A', stack: 'pat', datalabels: { color: '#fff', anchor: 'center', align: 'center', display: 'auto', formatter: fmtK } },
+          { label: 'Cripto', data: criptoSerie, backgroundColor: '#F2A65A', stack: 'pat', datalabels: { color: '#151517', anchor: 'center', align: 'center', display: 'auto', formatter: fmtK } },
           { type: 'line', label: 'Total', data: total, borderWidth: 0, showLine: false, pointRadius: 0, pointHoverRadius: 0, datalabels: { color: '#F2F0EC', anchor: 'end', align: 'top', offset: 2, font: { size: 9, weight: '700' }, formatter: fmtK } }
         ]
       },
@@ -5617,7 +5824,7 @@ async function carregarEvolucaoPatrimonio(posicao){
       plugins: (typeof ChartDataLabels !== 'undefined') ? [ChartDataLabels] : []
     });
   }
-  if(hint) hint.textContent = 'Patrimônio = Caixa líquido (inclui exterior) + Renda Fixa + FIIs e Ações. Meses anteriores: saldos na taxa média do mês e FIIs/Ações a custo (ainda não guardamos histórico de cotações); "Hoje" bate com o Resumo (FIIs/Ações a mercado, BTG+ Michelle a receber incluso no caixa).';
+  if(hint) hint.textContent = 'Patrimônio = Caixa líquido (inclui exterior) + Renda Fixa + FIIs e Ações + Cripto. Meses anteriores: saldos na taxa média do mês e FIIs/Ações e Cripto a custo (ainda não guardamos histórico de cotações); "Hoje" bate com o Resumo (FIIs/Ações a mercado, BTG+ Michelle a receber incluso no caixa).';
 }
 
 // ---------- Pizza: composição do patrimônio (e, ao clicar em FIIs/Ações, por ativo) ----------
@@ -5673,10 +5880,12 @@ async function carregarPizzaPatrimonio(posicao, saldoInvestimento){
       { label: 'FIIs', v: posicao.totalFiis },
       { label: 'Ações', v: posicao.totalAcoes },
       { label: 'Renda Fixa', v: rendaFixa },
+      { label: 'Cripto', v: (posCripto && !posCripto.erro) ? posCripto.total : 0 },
       { label: 'Exterior', v: exterior }
     ],
     fiis: ativos(posicao.fiis),
-    acoes: ativos(posicao.acoes)
+    acoes: ativos(posicao.acoes),
+    cripto: itensPizzaCripto(posCripto)
   };
   renderizarPizzaPatrimonio();
 }
@@ -5692,8 +5901,10 @@ function renderizarPizzaPatrimonio(){
 
   document.getElementById('pos-fiis-wrap').classList.toggle('pos-linha-sel', posPizzaModo === 'fiis');
   document.getElementById('pos-acoes-wrap').classList.toggle('pos-linha-sel', posPizzaModo === 'acoes');
+  const criptoWrapSel = document.getElementById('pos-cripto-wrap');
+  if(criptoWrapSel) criptoWrapSel.classList.toggle('pos-linha-sel', posPizzaModo === 'cripto');
   const titulo = document.getElementById('pos-pizza-titulo');
-  if(titulo) titulo.textContent = posPizzaModo === 'fiis' ? 'FIIs — por ativo' : (posPizzaModo === 'acoes' ? 'Ações — por ativo' : 'Composição do patrimônio');
+  if(titulo) titulo.textContent = posPizzaModo === 'fiis' ? 'FIIs — por ativo' : (posPizzaModo === 'acoes' ? 'Ações — por ativo' : (posPizzaModo === 'cripto' ? 'Cripto — por moeda' : 'Composição do patrimônio'));
 
   const itens = posPizzaDados[posPizzaModo];
   const base = itens.reduce((s, i) => s + i.v, 0); // total do patrimônio (ou do grupo)
@@ -5737,6 +5948,412 @@ function renderizarPizzaPatrimonio(){
     },
     plugins: (typeof ChartDataLabels !== 'undefined') ? [ChartDataLabels] : []
   });
+}
+
+// ---------- Cripto (lançamentos, histórico, ajustes e posição) ----------
+
+let criptoMoedas = [];
+let criptoHistoricoTodos = [];
+let criptoHistoricoCarregado = false;
+let detalheCriptoId = null;
+let posCripto = null;
+
+// Aceita "0,00605321", "1.234,56" e "0.00605321".
+function parseNumCripto(raw){
+  if(raw === null || raw === undefined) return NaN;
+  let s = String(raw).trim();
+  if(!s) return NaN;
+  if(s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  return parseFloat(s);
+}
+const fmtQtdCripto = q => Number(q).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 8 });
+const fmtPrecoCripto = v => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(v) >= 1 ? 2 : 6 });
+
+async function carregarMoedasCripto(){
+  const { data, error } = await sb.from('cotacoes_cripto').select('cripto, valor, ativa, atualizado_em').order('cripto');
+  if(error) return [];
+  criptoMoedas = data || [];
+  const opt = lista => lista.map(c => `<option value="${c.cripto}">${c.cripto}</option>`).join('');
+  const selL = document.getElementById('cripto-moeda');
+  if(selL){ const v = selL.value; selL.innerHTML = opt(criptoMoedas.filter(c => c.ativa)); if(v) selL.value = v; }
+  const selH = document.getElementById('hc-moeda');
+  if(selH){ const v = selH.value; selH.innerHTML = '<option value="">Todas</option>' + opt(criptoMoedas); selH.value = v; }
+  const selD = document.getElementById('dc-moeda');
+  if(selD) selD.innerHTML = opt(criptoMoedas);
+  return criptoMoedas;
+}
+
+function showMsgCripto(text, type){
+  const m = document.getElementById('msg-cripto');
+  m.textContent = text;
+  m.className = type;
+}
+
+function prepararFormCripto(){
+  if(!document.getElementById('data-cripto').value) setDefaultData('data-cripto');
+  carregarMoedasCripto();
+}
+
+async function salvarCripto(){
+  const btn = document.getElementById('btn-salvar-cripto');
+  const data = document.getElementById('data-cripto').value;
+  const tipo = document.getElementById('cripto-tipo').value;
+  const moeda = document.getElementById('cripto-moeda').value;
+  const valor = parseNumCripto(document.getElementById('cripto-valor').value);
+  const qtd = parseNumCripto(document.getElementById('cripto-qtd').value);
+  const obs = document.getElementById('cripto-obs').value || null;
+  await garantirPerfil();
+  const titular = (perfilAtual && perfilAtual.nome) ? perfilAtual.nome : 'Matheus';
+
+  if(!data){ showMsgCripto('Escolhe uma data.', 'err'); return; }
+  if(!moeda){ showMsgCripto('Escolhe a cripto.', 'err'); return; }
+  const valorOk = !isNaN(valor) && valor >= 0;
+  const qtdOk = !isNaN(qtd) && qtd >= 0;
+  if(!valorOk){ showMsgCripto('Informa um valor válido (R$).', 'err'); return; }
+  if(!qtdOk){ showMsgCripto('Informa a quantidade.', 'err'); return; }
+  if(tipo !== 'Taxa' && (valor <= 0 || qtd <= 0)){ showMsgCripto('Compra e Venda precisam de valor e quantidade.', 'err'); return; }
+  if(tipo === 'Taxa' && valor <= 0 && qtd <= 0){ showMsgCripto('Taxa precisa de valor ou quantidade.', 'err'); return; }
+
+  const agora = new Date();
+  const dataObj = new Date(data + 'T00:00:00');
+  dataObj.setHours(agora.getHours(), agora.getMinutes(), agora.getSeconds());
+
+  btn.disabled = true;
+  showMsgCripto('Salvando...', '');
+  const { error } = await sb.from('cripto_lancamentos').insert([{
+    data_hora: dataObj.toISOString(), tipo, cripto: moeda, valor, quantidade: qtd, observacao: obs, titular
+  }]);
+  btn.disabled = false;
+
+  if(error){
+    showMsgCripto('Erro ao salvar: ' + error.message, 'err');
+  } else {
+    showMsgCripto('Lançamento salvo!', 'ok');
+    document.getElementById('cripto-valor').value = '';
+    document.getElementById('cripto-qtd').value = '';
+    document.getElementById('cripto-obs').value = '';
+    setDefaultData('data-cripto');
+    criptoHistoricoCarregado = false;
+  }
+}
+
+// ----- Histórico -----
+
+async function carregarHistoricoCripto(){
+  await carregarMoedasCripto();
+  const de = document.getElementById('hc-data-de').value;
+  const ate = document.getElementById('hc-data-ate').value;
+  const tipo = document.getElementById('hc-tipo').value;
+  const moeda = document.getElementById('hc-moeda').value;
+
+  let q = sb.from('cripto_lancamentos')
+    .select('id, data_hora, tipo, cripto, valor, quantidade, observacao')
+    .eq('titular', (perfilAtual && perfilAtual.nome) || 'Matheus')
+    .order('data_hora', { ascending: false })
+    .limit(1000);
+  if(de) q = q.gte('data_hora', de + 'T00:00:00');
+  if(ate) q = q.lte('data_hora', ate + 'T23:59:59');
+  if(tipo) q = q.eq('tipo', tipo);
+  if(moeda) q = q.eq('cripto', moeda);
+
+  const listaEl = document.getElementById('hc-lista');
+  listaEl.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">Carregando...</p>';
+  const { data, error } = await q;
+  if(error){
+    listaEl.innerHTML = '<p style="color:var(--red);font-size:13px;">Erro: ' + error.message + '</p>';
+    return;
+  }
+  criptoHistoricoTodos = data;
+  criptoHistoricoCarregado = true;
+  filtrarHistoricoCripto();
+}
+
+function filtrarHistoricoCripto(){
+  const termo = document.getElementById('hc-texto').value.trim().toLowerCase();
+  let lista = criptoHistoricoTodos;
+  if(termo) lista = lista.filter(a => (a.cripto || '').toLowerCase().includes(termo) || (a.observacao || '').toLowerCase().includes(termo));
+  const listaEl = document.getElementById('hc-lista');
+  document.getElementById('hc-count').textContent = lista.length + (lista.length === 1 ? ' lançamento' : ' lançamentos');
+  if(lista.length === 0){
+    listaEl.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">Nada encontrado.</p>';
+    return;
+  }
+  listaEl.innerHTML = lista.map(a => {
+    const d = new Date(a.data_hora);
+    const dataFmt = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+    const entrada = a.tipo === 'Venda';
+    const cor = entrada ? 'var(--green)' : 'var(--red)';
+    return `
+      <div class="lanc-item clicavel" onclick="abrirDetalheCripto('${a.id}')">
+        <div>
+          <div>${a.tipo} · ${a.cripto}</div>
+          <div class="lanc-meta">${dataFmt} · #${fmtQtdCripto(a.quantidade)}${a.observacao ? ' · ' + a.observacao : ''}</div>
+        </div>
+        <div style="text-align:right;white-space:nowrap;">
+          <div style="color:${cor};font-weight:600;">${entrada ? '+' : '-'} ${fmt(a.valor)}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function showMsgDetalheCripto(text, type){
+  const m = document.getElementById('msg-detalhe-cripto');
+  m.textContent = text;
+  m.className = type;
+}
+
+function abrirDetalheCripto(id){
+  const a = criptoHistoricoTodos.find(x => x.id === id);
+  if(!a) return;
+  detalheCriptoId = id;
+  document.getElementById('dc-data').value = a.data_hora.slice(0, 10);
+  document.getElementById('dc-tipo').value = a.tipo;
+  document.getElementById('dc-moeda').value = a.cripto;
+  document.getElementById('dc-valor').value = Number(a.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('dc-qtd').value = fmtQtdCripto(a.quantidade);
+  document.getElementById('dc-obs').value = a.observacao || '';
+  showMsgDetalheCripto('', '');
+  document.getElementById('btn-salvar-detalhe-cripto').disabled = false;
+  document.getElementById('btn-excluir-detalhe-cripto').disabled = false;
+  document.getElementById('detalhe-cripto-overlay').classList.add('active');
+  document.getElementById('detalhe-cripto-sheet').classList.add('active');
+}
+
+function fecharDetalheCripto(){
+  document.getElementById('detalhe-cripto-overlay').classList.remove('active');
+  document.getElementById('detalhe-cripto-sheet').classList.remove('active');
+  detalheCriptoId = null;
+}
+
+async function salvarEdicaoCripto(){
+  if(!detalheCriptoId) return;
+  const data = document.getElementById('dc-data').value;
+  const tipo = document.getElementById('dc-tipo').value;
+  const moeda = document.getElementById('dc-moeda').value;
+  const valor = parseNumCripto(document.getElementById('dc-valor').value);
+  const qtd = parseNumCripto(document.getElementById('dc-qtd').value);
+  const obs = document.getElementById('dc-obs').value || null;
+
+  if(!data){ showMsgDetalheCripto('Escolhe uma data.', 'err'); return; }
+  if(isNaN(valor) || valor < 0 || isNaN(qtd) || qtd < 0){ showMsgDetalheCripto('Valor e quantidade precisam ser números válidos.', 'err'); return; }
+  if(tipo !== 'Taxa' && (valor <= 0 || qtd <= 0)){ showMsgDetalheCripto('Compra e Venda precisam de valor e quantidade.', 'err'); return; }
+
+  const original = criptoHistoricoTodos.find(x => x.id === detalheCriptoId);
+  const btnS = document.getElementById('btn-salvar-detalhe-cripto');
+  const btnE = document.getElementById('btn-excluir-detalhe-cripto');
+  btnS.disabled = true; btnE.disabled = true;
+  showMsgDetalheCripto('Salvando...', '');
+  const { error } = await sb.from('cripto_lancamentos').update({
+    data_hora: combinarDataIso(data, original.data_hora), tipo, cripto: moeda, valor, quantidade: qtd, observacao: obs
+  }).eq('id', detalheCriptoId);
+  btnS.disabled = false; btnE.disabled = false;
+  if(error){
+    showMsgDetalheCripto('Erro ao salvar: ' + error.message, 'err');
+  } else {
+    showMsgDetalheCripto('Lançamento atualizado!', 'ok');
+    setTimeout(() => { fecharDetalheCripto(); carregarHistoricoCripto(); }, 500);
+  }
+}
+
+async function excluirCripto(){
+  if(!detalheCriptoId) return;
+  if(!confirm('Excluir esse lançamento? Essa ação não pode ser desfeita.')) return;
+  const btnS = document.getElementById('btn-salvar-detalhe-cripto');
+  const btnE = document.getElementById('btn-excluir-detalhe-cripto');
+  btnS.disabled = true; btnE.disabled = true;
+  showMsgDetalheCripto('Excluindo...', '');
+  const { error } = await sb.from('cripto_lancamentos').delete().eq('id', detalheCriptoId);
+  btnS.disabled = false; btnE.disabled = false;
+  if(error){
+    showMsgDetalheCripto('Erro ao excluir: ' + error.message, 'err');
+  } else {
+    fecharDetalheCripto();
+    carregarHistoricoCripto();
+  }
+}
+
+// ----- Ajustes: cadastro de criptos -----
+
+function showMsgAjustesCripto(text, type){
+  const m = document.getElementById('msg-ajustes-cripto');
+  m.textContent = text;
+  m.className = type;
+}
+
+async function carregarAjustesCripto(){
+  const listaEl = document.getElementById('ajustes-cripto-lista');
+  listaEl.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:12px 0;">Carregando...</p>';
+  const lista = await carregarMoedasCripto();
+  if(!lista.length){
+    listaEl.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:12px 0;">Nenhuma cadastrada ainda.</p>';
+    return;
+  }
+  listaEl.innerHTML = lista.map(c => `
+    <div class="ticker-item">
+      <span style="${c.ativa ? '' : 'color:var(--muted);text-decoration:line-through;'}">${c.cripto}
+        <span style="color:var(--muted);font-size:12px;"> · ${Number(c.valor) > 0 ? 'R$ ' + fmtPrecoCripto(c.valor) : 'sem cotação'}</span></span>
+      <button class="del" onclick="alternarAtivaCripto('${c.cripto}', ${c.ativa ? 'false' : 'true'})">${c.ativa ? 'Encerrar' : 'Reativar'}</button>
+    </div>`).join('');
+}
+
+async function cadastrarCripto(){
+  const nome = document.getElementById('nova-cripto-nome').value.trim();
+  if(!nome){ showMsgAjustesCripto('Informa o nome da cripto.', 'err'); return; }
+  const { error } = await sb.from('cotacoes_cripto').insert([{ cripto: nome, valor: 0, ativa: true }]);
+  if(error){
+    showMsgAjustesCripto(error.code === '23505' ? 'Essa cripto já existe.' : ('Erro: ' + error.message), 'err');
+  } else {
+    showMsgAjustesCripto('Cripto cadastrada! A cotação entra na próxima atualização.', 'ok');
+    document.getElementById('nova-cripto-nome').value = '';
+    carregarAjustesCripto();
+  }
+}
+
+async function alternarAtivaCripto(nome, ativa){
+  const { error } = await sb.from('cotacoes_cripto').update({ ativa }).eq('cripto', nome);
+  if(error){ showMsgAjustesCripto('Erro: ' + error.message, 'err'); return; }
+  carregarAjustesCripto();
+}
+
+// ----- Posição -----
+
+// TIR (XIRR) anualizada, base 365 dias — mesma lógica de FIIs e Ações.
+function calcularTirFluxos(fluxos){
+  if(fluxos.length < 2) return null;
+  if(!(fluxos.some(f => f.v > 0) && fluxos.some(f => f.v < 0))) return null;
+  const t0 = Math.min(...fluxos.map(f => f.t));
+  const ano = 365 * 86400000;
+  const vpl = r => fluxos.reduce((sum, f) => sum + f.v / Math.pow(1 + r, (f.t - t0) / ano), 0);
+  let lo = -0.99, hi = 100;
+  if(vpl(lo) * vpl(hi) > 0) return null;
+  for(let i = 0; i < 200; i++){
+    const mid = (lo + hi) / 2;
+    if(vpl(lo) * vpl(mid) <= 0) hi = mid; else lo = mid;
+  }
+  return ((lo + hi) / 2) * 100;
+}
+
+// Quantidade = compras − taxas − vendas (em moeda). Custo (R$) = compras + taxas.
+// PM = custo ÷ (quantidade comprada − quantidade das taxas).
+async function calcularPosicaoCripto(titular){
+  titular = titular || 'Matheus';
+  let lancs = [];
+  const PAGE = 1000;
+  for(let from = 0; ; from += PAGE){
+    const { data: pagina, error } = await sb.from('cripto_lancamentos').select('tipo, cripto, valor, quantidade, data_hora').eq('titular', titular).order('id').range(from, from + PAGE - 1);
+    if(error) return { erro: error.message };
+    lancs = lancs.concat(pagina);
+    if(pagina.length < PAGE) break;
+  }
+  const { data: cots, error: e2 } = await sb.from('cotacoes_cripto').select('cripto, valor, ativa, atualizado_em');
+  if(e2) return { erro: e2.message };
+  const cotPor = {};
+  (cots || []).forEach(c => { cotPor[c.cripto] = Number(c.valor); });
+
+  const por = {};
+  lancs.forEach(l => {
+    const t = por[l.cripto] || (por[l.cripto] = { qc: 0, qt: 0, qv: 0, vc: 0, fluxos: [] });
+    const q = Number(l.quantidade || 0), v = Number(l.valor || 0), tms = new Date(l.data_hora).getTime();
+    if(l.tipo === 'Compra'){ t.qc += q; t.vc += v; t.fluxos.push({ t: tms, v: -v }); }
+    else if(l.tipo === 'Taxa'){ t.qt += q; t.vc += v; t.fluxos.push({ t: tms, v: -v }); }
+    else if(l.tipo === 'Venda'){ t.qv += q; t.fluxos.push({ t: tms, v: v }); }
+  });
+
+  const itens = Object.keys(por).sort().map(nome => {
+    const t = por[nome];
+    const quantidade = Math.round((t.qc - t.qt - t.qv) * 1e8) / 1e8;
+    const qtdLiq = t.qc - t.qt;
+    const precoMedio = qtdLiq > 0 ? t.vc / qtdLiq : 0;
+    const investido = quantidade * precoMedio;
+    const cotacaoAtual = cotPor[nome] || 0;
+    const valorAtual = quantidade * cotacaoAtual;
+    const rentabilidade = investido > 0 ? ((valorAtual - investido) / investido) * 100 : 0;
+    const fx = t.fluxos.slice();
+    if(quantidade > 0 && cotacaoAtual > 0) fx.push({ t: Date.now(), v: valorAtual });
+    const tir = (quantidade > 0 && !(cotacaoAtual > 0)) ? null : calcularTirFluxos(fx);
+    return { cripto: nome, quantidade, precoMedio, investido, cotacaoAtual, valorAtual, rentabilidade, tir };
+  });
+  const ativos = itens.filter(p => p.quantidade > 0);
+  const total = ativos.reduce((s, p) => s + p.valorAtual, 0);
+  const investidoTotal = ativos.reduce((s, p) => s + p.investido, 0);
+  const fluxosTodos = ativos.flatMap(p => {
+    const fx = por[p.cripto].fluxos.slice();
+    if(p.cotacaoAtual > 0) fx.push({ t: Date.now(), v: p.valorAtual });
+    return fx;
+  });
+  const ultimaCotacao = (cots || []).reduce((mx, c) => (c.atualizado_em && c.atualizado_em > mx ? c.atualizado_em : mx), '');
+  return { itens, ativos, total, investidoTotal, tirTotal: calcularTirFluxos(fluxosTodos), lancs, ultimaCotacao };
+}
+
+let posCriptoSort = { col: null, dir: 'desc' };
+function ordenarPosCripto(col){
+  if(posCriptoSort.col === col) posCriptoSort.dir = posCriptoSort.dir === 'desc' ? 'asc' : 'desc';
+  else posCriptoSort = { col, dir: col === 0 ? 'asc' : 'desc' };
+  renderizarSecaoCripto();
+}
+
+function renderizarSecaoCripto(){
+  const el = document.getElementById('pos-cripto-tabela');
+  const cards = document.getElementById('pos-cripto-cards');
+  if(!el) return;
+  if(!posCripto || posCripto.erro){
+    el.innerHTML = '<p style="color:var(--red);font-size:13px;text-align:center;padding:12px 0;">' + (posCripto ? 'Erro: ' + posCripto.erro : 'Sem dados.') + '</p>';
+    return;
+  }
+  const nf2 = v => Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt2 = v => v < 0 ? '(' + nf2(v) + ')' : nf2(v);
+  const pct = v => (v >= 0 ? '+' : '-') + Math.abs(v).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+  const tirTxt = v => v === null || v === undefined ? '—' : (v > 999 ? '>999%' : pct(v));
+  const cor = v => v < 0 ? 'var(--red)' : 'var(--green)';
+  const corTir = v => (v === null || v === undefined) ? 'var(--muted)' : cor(v);
+
+  const acess = [p => p.cripto, p => p.quantidade, p => p.precoMedio, p => p.cotacaoAtual,
+    p => p.precoMedio > 0 ? (p.cotacaoAtual - p.precoMedio) / p.precoMedio : 0,
+    p => p.investido, p => p.valorAtual, p => p.rentabilidade, p => p.tir === null || p.tir === undefined ? -Infinity : p.tir];
+  let lista = [...posCripto.ativos];
+  if(posCriptoSort.col === null) lista.sort((a, b) => b.valorAtual - a.valorAtual);
+  else {
+    const f = acess[posCriptoSort.col], m = posCriptoSort.dir === 'desc' ? -1 : 1;
+    lista.sort((a, b) => { const x = f(a), y = f(b); return (typeof x === 'string' ? x.localeCompare(y) : (x - y)) * m; });
+  }
+  if(!lista.length){ el.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:12px 0;">Nenhuma cripto em carteira.</p>'; return; }
+
+  const corpo = lista.map(p => {
+    const sem = !(p.cotacaoAtual > 0);
+    const dPct = p.precoMedio > 0 ? ((p.cotacaoAtual - p.precoMedio) / p.precoMedio) * 100 : 0;
+    return `<tr class="pos-tab-item">
+      <td class="pos-tab-ticker">${p.cripto}</td>
+      <td>${fmtQtdCripto(p.quantidade)}</td>
+      <td>${fmtPrecoCripto(p.precoMedio)}</td>
+      <td style="color:var(--orange);font-weight:700;">${sem ? '⚠' : fmtPrecoCripto(p.cotacaoAtual)}</td>
+      <td style="color:${sem ? 'var(--muted)' : cor(dPct)};">${sem ? '—' : pct(dPct)}</td>
+      <td>${fmt2(p.investido)}</td>
+      <td>${fmt2(p.valorAtual)}</td>
+      <td style="color:${sem ? 'var(--muted)' : cor(p.rentabilidade)};">${sem ? '—' : pct(p.rentabilidade)}</td>
+      <td style="color:${corTir(p.tir)};">${tirTxt(p.tir)}</td>
+    </tr>`;
+  }).join('');
+  const rentT = posCripto.investidoTotal > 0 ? ((posCripto.total - posCripto.investidoTotal) / posCripto.investidoTotal) * 100 : 0;
+  const cab = ['Cripto', '#', 'PM', 'Mercado', 'Δ%', 'Investido', 'Posição', 'Rent.', 'TIR'];
+  el.innerHTML = `<div class="pos-tab-scroll"><table class="pos-tab">
+    <thead><tr>${cab.map((t, i) => `<th onclick="ordenarPosCripto(${i})">${t}${posCriptoSort.col === i ? (posCriptoSort.dir === 'desc' ? ' ▼' : ' ▲') : ''}</th>`).join('')}</tr></thead>
+    <tbody>${corpo}</tbody>
+    <tfoot><tr class="pos-tab-total"><td>Total</td><td></td><td></td><td></td><td></td><td>${fmt2(posCripto.investidoTotal)}</td><td>${fmt2(posCripto.total)}</td><td>${pct(rentT)}</td><td>${tirTxt(posCripto.tirTotal)}</td></tr></tfoot>
+  </table></div>`;
+
+  if(cards){
+    const res = posCripto.total - posCripto.investidoTotal;
+    cards.innerHTML = `
+      <div class="destaque-sub-item"><span class="lbl">Valor atual</span><span class="num" style="color:var(--orange);">${fmtR$(posCripto.total)}</span></div>
+      <div class="destaque-sub-item"><span class="lbl">Investido</span><span class="num">${fmtR$(posCripto.investidoTotal)}</span></div>
+      <div class="destaque-sub-item"><span class="lbl">Resultado</span><span class="num" style="color:${cor(res)};">${res < 0 ? '(' + fmtR$(Math.abs(res)) + ')' : fmtR$(res)}</span></div>`;
+  }
+}
+
+// Itens da pizza por moeda (só com quantidade e cotação)
+function itensPizzaCripto(pc){
+  if(!pc || pc.erro) return [];
+  return pc.ativos.filter(p => p.valorAtual > 0).map(p => ({ label: p.cripto, v: p.valorAtual })).sort((a, b) => b.v - a.v);
 }
 
 // ---------- Histórico de ativos (consulta, edição, exclusão) ----------
