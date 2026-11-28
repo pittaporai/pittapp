@@ -94,9 +94,17 @@
   .dre-table td:nth-child(4){background:#FBE2D5;color:#E97132;font-weight:700;}
   .dre-table td:nth-child(5){background:#ECD8DD;color:#7A3B4A;font-weight:700;}
   /* Casa: só 4 colunas (Mês/Casa/Saldo/Pessoa) — a 4ª é texto (nome), não deve herdar o destaque laranja acima; as 4 colunas usam o mesmo fundo preto */
-  .casa-table td{background:#000;}
-  .casa-table th:nth-child(4){background:#000;}
-  .casa-table td:nth-child(4){background:#000;text-align:center;font-weight:600;}
+  .dre-table.casa-table{border:1px solid #fff;}
+  .casa-table th{text-align:center;}
+  .casa-table th, .casa-table td{border-right:1px solid #fff;border-bottom:1px solid #fff;}
+  .casa-table th:last-child, .casa-table td:last-child{border-right:none;}
+  .casa-table tbody tr:last-child td{border-bottom:none;}
+  .casa-table td{background:var(--panel-2);color:var(--gray2);}
+  .casa-table th:nth-child(3){background:#7A3B4A;}
+  .casa-table th:nth-child(4){background:#E97132;}
+  .casa-table td:nth-child(1){font-weight:700;color:var(--orange);}
+  .casa-table td:nth-child(3){background:#33232A;}
+  .casa-table td:nth-child(4){background:var(--panel-2);text-align:center;font-weight:600;}
   /* Nível 1 — Receitas/Despesas: cinza mais forte, cabeçalho de grupo */
   .dre-row-l1{background:#000;color:#fff;font-weight:700;cursor:pointer;}
   .dre-row-l1 td:nth-child(4){background:#E97132;color:#fff;}
@@ -1010,6 +1018,7 @@
         </div>
       </div>
 
+      <div class="destaque-sub" id="lf-totais" style="margin:4px 0 12px;"></div>
       <div id="lf-lista"></div>
       <p class="r-hint" id="lf-count"></p>
     </div>
@@ -1325,14 +1334,11 @@
       </div>
 
       <div id="pos-lista"></div>
-      <p class="r-hint">Toca num ativo da tabela pra abrir o preço da cota e a posição acumulada dele. No card, toca na cotação pra ajustar à mão, se precisar (a próxima atualização automática sobrescreve). Investido/Rendimento são acumulados desde o início.</p>
-      <p class="r-hint">Cotações atualizadas automaticamente de segunda a sexta (depois do fechamento da bolsa). Última atualização: <span id="pos-ultima-cotacao">–</span>. Diferenças de poucos centavos no Saldo Investimento podem ocorrer por arredondamento nos cálculos — não afetam os lançamentos.</p>
+      <p class="r-hint">Última atualização: <span id="pos-ultima-cotacao">–</span>.</p>
 
       <div id="pos-secoes-matheus">
         <p class="chart-titulo laranja" style="margin-top:26px;">Posição</p>
         <div id="pos-tabela"></div>
-        <p class="r-hint">PM = preço médio · Mercado = cotação atual · Δ = Mercado − PM (por cota) · Posição = quantidade × Mercado · Rent. = (Posição − Investido) ÷ Investido · TIR anualizada, com rendimentos, tratando a posição atual como venda hoje. Δ (última coluna) = Posição − Investido. FIIs, Ações e Cripto na mesma tabela; Cripto: PM = (compras + taxas em R$) ÷ (qtd comprada − qtd das taxas), cotações da aba Cripto da planilha atualizadas todo dia às 19h. Só ativos com quantidade em carteira.</p>
-
         <div id="pos-ativo-cards" style="display:none;">
           <div class="pos-mini-card">
             <div class="pos-item-top">
@@ -3791,31 +3797,39 @@ async function carregarLancamentos(){
   const fluxo = document.getElementById('lf-fluxo').value;
   const dono = document.getElementById('lf-dono').value;
 
-  let q = sb.from('lancamentos')
-    .select('id, fluxo, valor, moeda, dono, data_hora, observacao, categoria_id, conta_id, contas(nome), categorias(nome, grupo)')
-    .order('data_hora', { ascending: false })
-    .limit(500);
-
-  if(de) q = q.gte('data_hora', de + 'T00:00:00');
-  if(ate) q = q.lte('data_hora', ate + 'T23:59:59');
-  if(contaId) q = q.eq('conta_id', contaId);
-  if(fluxo) q = q.eq('fluxo', fluxo);
-  if(dono) q = q.eq('dono', dono);
-
   const listaEl = document.getElementById('lf-lista');
   listaEl.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">Carregando...</p>';
 
-  const { data, error } = await q;
-
-  if(error){
-    listaEl.innerHTML = '<p style="color:var(--red);font-size:13px;">Erro: ' + error.message + '</p>';
-    return;
+  // Traz TODO o histórico que bate com os filtros (o Supabase corta em 1000 por consulta, então pagina).
+  let data = [];
+  const PAGE = 1000;
+  for(let from = 0; ; from += PAGE){
+    let q = sb.from('lancamentos')
+      .select('id, fluxo, valor, moeda, dono, data_hora, observacao, categoria_id, conta_id, contas(nome), categorias(nome, grupo)')
+      .order('data_hora', { ascending: false })
+      .order('id')
+      .range(from, from + PAGE - 1);
+    if(de) q = q.gte('data_hora', de + 'T00:00:00');
+    if(ate) q = q.lte('data_hora', ate + 'T23:59:59');
+    if(contaId) q = q.eq('conta_id', contaId);
+    if(fluxo) q = q.eq('fluxo', fluxo);
+    if(dono) q = q.eq('dono', dono);
+    const { data: pagina, error } = await q;
+    if(error){
+      listaEl.innerHTML = '<p style="color:var(--red);font-size:13px;">Erro: ' + error.message + '</p>';
+      return;
+    }
+    data = data.concat(pagina);
+    if(pagina.length < PAGE) break;
   }
+  if(!lfCotacoes) { try{ lfCotacoes = await buscarCotacoes(); } catch(e){ lfCotacoes = {}; } }
 
   lancamentosTodos = data;
   lancamentosCarregados = true;
   setLfStatus(lfStatusFiltro);
 }
+
+let lfCotacoes = null;
 
 function setLfStatus(status){
   lfStatusFiltro = status;
@@ -3866,6 +3880,18 @@ function renderLancamentos(lista){
   const listaEl = document.getElementById('lf-lista');
   const countEl = document.getElementById('lf-count');
   countEl.textContent = lista.length + (lista.length === 1 ? ' lançamento' : ' lançamentos');
+
+  // Totais do filtro (em R$; moedas estrangeiras convertidas pela cotação de hoje).
+  const totEl = document.getElementById('lf-totais');
+  if(totEl){
+    const tx = m => (!m || m === 'BRL') ? 1 : ((lfCotacoes && lfCotacoes[m]) || 1);
+    let ent = 0, sai = 0;
+    lista.forEach(l => { const v = Number(l.valor) * tx(l.moeda); if(l.fluxo === 'entrada') ent += v; else sai += v; });
+    const fluxoSel = document.getElementById('lf-fluxo').value;
+    const cardEnt = `<div class="destaque-sub-item"><span class="lbl">Entradas</span><span class="num" style="color:var(--green);">${fmtR$(ent)}</span></div>`;
+    const cardSai = `<div class="destaque-sub-item"><span class="lbl">Saídas</span><span class="num" style="color:var(--red);">${fmtR$(sai)}</span></div>`;
+    totEl.innerHTML = fluxoSel === 'entrada' ? cardEnt : (fluxoSel === 'saida' ? cardSai : cardSai + cardEnt);
+  }
 
   if(lista.length === 0){
     listaEl.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">Nada encontrado.</p>';
@@ -4591,7 +4617,7 @@ async function carregarAnalise(){
             color: '#F2F0EC',
             anchor: 'end',
             align: 'top',
-            font: { size: 9, weight: '600' },
+            font: { size: 11, weight: '600' },
             formatter: (v) => v > 0 ? v : ''
           }
         }
@@ -4628,7 +4654,7 @@ async function carregarAnalise(){
             color: '#F2F0EC',
             anchor: 'end',
             align: 'top',
-            font: { size: 10, weight: '600' },
+            font: { size: 12, weight: '600' },
             formatter: (v) => v > 0 ? v : ''
           }
         }
@@ -4670,7 +4696,7 @@ async function carregarAnalise(){
             color: '#F2F0EC',
             anchor: 'end',
             align: 'top',
-            font: { size: 10, weight: '600' },
+            font: { size: 12, weight: '600' },
             formatter: (v) => v > 0 ? v : ''
           }
         }
@@ -4717,7 +4743,7 @@ async function carregarAnalise(){
             color: '#F2F0EC',
             anchor: 'end',
             align: 'top',
-            font: { size: 9, weight: '600' },
+            font: { size: 11, weight: '600' },
             formatter: (v) => v > 0 ? v : ''
           }
         }
@@ -4766,7 +4792,7 @@ async function carregarAnalise(){
         },
         plugins: {
           legend: { display: false },
-          datalabels: { color: '#F2F0EC', anchor: 'end', align: 'top', font: { size: 9, weight: '600' }, formatter: v => fmtKm(v) },
+          datalabels: { color: '#F2F0EC', anchor: 'end', align: 'top', font: { size: 11, weight: '600' }, formatter: v => fmtKm(v) },
           tooltip: { callbacks: { label: ctx => fmtKm(ctx.parsed.y) + ' km' } }
         }
       },
@@ -5587,39 +5613,43 @@ async function renderizarGraficosAtivo(){
   const hojeStr = new Date().toISOString().slice(0, 10);
   if(ativo && ativo.cotacaoAtual > 0) cotacao[hojeStr] = ativo.cotacaoAtual;
 
-  const datas = Array.from(new Set([...Object.keys(negociado), ...Object.keys(cotacao)])).sort();
-  const labels1 = datas.map(fmtDia);
-  const dNeg = datas.map(d => d in negociado ? Number(negociado[d].toFixed(2)) : null);
-  const dCot = datas.map(d => d in cotacao ? Number(cotacao[d].toFixed(2)) : null);
+  const dnum = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
+  const dstr = n => { const dt = new Date(n * 86400000); return String(dt.getUTCDate()).padStart(2, '0') + '/' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '/' + String(dt.getUTCFullYear()).slice(2); };
+  const ptsNeg = Object.keys(negociado).sort().map(d => ({ x: dnum(d), y: Number(negociado[d].toFixed(2)) }));
+  const ptsCot = Object.keys(cotacao).sort().map(d => ({ x: dnum(d), y: Number(cotacao[d].toFixed(2)) }));
+  // Conecta as duas linhas: a cotação parte do último preço negociado antes dela (ponto sem rótulo).
+  if(ptsNeg.length && ptsCot.length){
+    const ant = ptsNeg.filter(pt => pt.x < ptsCot[0].x).pop();
+    if(ant) ptsCot.unshift({ x: ant.x, y: ant.y, ponte: true });
+  }
 
   const fmtBR = v => v === null || v === undefined ? '' : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   if(posChartPreco){
-    posChartPreco.data.labels = labels1;
-    posChartPreco.data.datasets[0].data = dNeg;
-    posChartPreco.data.datasets[1].data = dCot;
+    posChartPreco.data.datasets[0].data = ptsNeg;
+    posChartPreco.data.datasets[1].data = ptsCot;
     posChartPreco.update();
   } else {
     posChartPreco = new Chart(document.getElementById('pos-chart-preco').getContext('2d'), {
       type: 'line',
       data: {
-        labels: labels1,
         datasets: [
-          { label: 'Preço negociado (compras/vendas)', data: dNeg, borderColor: '#E8622C', backgroundColor: '#E8622C', pointRadius: 4, tension: 0.2, spanGaps: true, datalabels: { color: '#F2A37A', anchor: 'end', align: 'top', offset: 3, formatter: fmtBR } },
-          { label: 'Cotação', data: dCot, borderColor: '#7A3B4A', backgroundColor: '#7A3B4A', borderDash: [5, 4], pointRadius: 3, tension: 0.2, spanGaps: true, datalabels: { color: '#D19FAB', anchor: 'end', align: 'bottom', offset: 3, formatter: fmtBR } }
+          { label: 'Preço negociado', data: ptsNeg, borderColor: '#E8622C', backgroundColor: '#E8622C', pointRadius: 4, tension: 0.2, datalabels: { color: '#F2A37A', anchor: 'end', align: 'top', offset: 3, formatter: v => fmtBR(v.y) } },
+          { label: 'Cotação', data: ptsCot, borderColor: '#7A3B4A', backgroundColor: '#7A3B4A', borderDash: [5, 4], pointRadius: ctx => (ctx.raw && ctx.raw.ponte) ? 0 : 3, tension: 0.2, datalabels: { color: '#D19FAB', anchor: 'end', align: 'bottom', offset: 3, display: ctx => !(ctx.dataset.data[ctx.dataIndex] && ctx.dataset.data[ctx.dataIndex].ponte), formatter: v => fmtBR(v.y) } }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        parsing: false,
         layout: { padding: { top: 22, right: 14, bottom: 6 } },
         scales: {
-          x: { ticks: { color: '#9A9AA0', font: { size: 9 }, maxRotation: 60, autoSkip: true }, grid: { display: false } },
+          x: { type: 'linear', ticks: { color: '#9A9AA0', font: { size: 9 }, maxTicksLimit: 10, maxRotation: 0, callback: v => dstr(v) }, grid: { display: false } },
           y: { ticks: { color: '#9A9AA0', font: { size: 9 }, callback: v => fmtBR(v) }, grid: { color: '#2A2A2E' } }
         },
         plugins: {
           legend: { labels: { color: '#F2F0EC', font: { size: 10.5 } } },
           datalabels: { clip: false, font: { size: 8, weight: '600' } },
-          tooltip: { callbacks: { label: c => c.dataset.label + ': R$ ' + fmtBR(c.parsed.y) } }
+          tooltip: { callbacks: { title: items => items.length ? dstr(items[0].parsed.x) : '', label: c => c.dataset.label + ': R$ ' + fmtBR(c.parsed.y) } }
         }
       },
       plugins: (typeof ChartDataLabels !== 'undefined') ? [ChartDataLabels] : []
@@ -5685,7 +5715,7 @@ async function renderizarGraficosAtivo(){
     });
   }
 
-  if(hint) hint.textContent = 'Toca no ativo de novo pra fechar. Ainda não guardamos o histórico diário de cotações: até lá, o preço da cota usa os preços das suas compras/vendas e a cotação de hoje.';
+  if(hint) hint.textContent = '';
 }
 
 // Evolução do patrimônio (Caixa líquido + Investimentos) nos últimos 12 fins de mês + hoje.
@@ -5856,7 +5886,7 @@ async function carregarEvolucaoPatrimonio(posicao){
       plugins: (typeof ChartDataLabels !== 'undefined') ? [ChartDataLabels] : []
     });
   }
-  if(hint) hint.textContent = 'Patrimônio = Caixa líquido (inclui exterior) + Renda Fixa + FIIs e Ações + Cripto. Meses anteriores: saldos na taxa média do mês e FIIs/Ações e Cripto a custo (ainda não guardamos histórico de cotações); "Hoje" bate com o Resumo (FIIs/Ações a mercado, BTG+ Michelle a receber incluso no caixa).';
+  if(hint) hint.textContent = '';
 }
 
 // ---------- Pizza: composição do patrimônio (e, ao clicar em FIIs/Ações, por ativo) ----------
