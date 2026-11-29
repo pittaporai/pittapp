@@ -5565,6 +5565,14 @@ function renderizarTabelaPosicao(posicao){
     <tfoot><tr class="pos-tab-total"><td>Total</td><td></td><td></td><td></td><td class="c-vin"></td><td class="c-vin"></td><td>${fmt2(invT)}</td><td>${fmt2(posT)}</td><td class="c-vin">${fmt2(posT - invT)}</td><td>${pct(rentT)}</td><td class="c-tir">${tirTxt(tirT)}</td></tr></tfoot>
   </table></div>`;
 
+  // Ordem de exibição: Ativo | Investido, Posição, Δ, Rent., TIR | #, PM, Mercado, Δ, Δ% (reordena as células já geradas).
+  const ordemCols = [0, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5];
+  el.querySelectorAll('colgroup, tr').forEach(box => {
+    const cs = Array.from(box.children);
+    if(cs.length !== ordemCols.length) return;
+    ordemCols.forEach(i => box.appendChild(cs[i]));
+  });
+
   if(posAtivoSel && !todas.some(p => p.ticker === posAtivoSel)) posAtivoSel = null;
   document.querySelectorAll('.pos-tab-item').forEach(tr => tr.classList.toggle('pos-sel', tr.dataset.ticker === posAtivoSel));
   renderizarGraficosAtivo();
