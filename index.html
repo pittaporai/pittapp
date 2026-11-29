@@ -5417,7 +5417,11 @@ async function carregarPosicao(){
   const semCotacao = [...fiis, ...acoes].filter(p => p.quantidade > 0 && !(p.cotacaoAtual > 0)).map(p => p.ticker);
 
   // Patrimônio = valor de mercado de FIIs/Ações + Saldo Investimento (caixa na carteira).
-  totalEl.textContent = fmtR$(patrimonioTotal + saldoInvestimento + totalCripto);
+  // Matheus: o total inclui Renda Fixa, que só é conhecida após a pizza carregar (ela atualiza o valor).
+  totalEl.textContent = ehMichelle() ? fmtR$(patrimonioTotal + saldoInvestimento + totalCripto) : '...';
+  const tit = totalEl.parentElement && totalEl.parentElement.querySelector('.destaque-titulo');
+  if(tit) tit.textContent = ehMichelle() ? 'Patrimônio' : 'Patrimônio investido';
+  posTotalParcial = patrimonioTotal + saldoInvestimento + totalCripto;
 
   const secMatheus = document.getElementById('pos-secoes-matheus');
   if(secMatheus){
@@ -5428,7 +5432,7 @@ async function carregarPosicao(){
       renderizarTabelaPosicao(posicao);
       posLancsPromise = buscarLancsPat();
       posLancsPromise.catch(() => {});
-      carregarPizzaPatrimonio(posicao, saldoInvestimento).catch(e => console.warn('Pizza:', e.message));
+      carregarPizzaPatrimonio(posicao, saldoInvestimento).catch(e => { console.warn('Pizza:', e.message); totalEl.textContent = fmtR$(posTotalParcial); });
       carregarEvolucaoPatrimonio(posicao).catch(e => { const h = document.getElementById('pos-chart-hint'); if(h) h.textContent = 'Erro no gráfico: ' + e.message; });
     }
   }
@@ -5906,6 +5910,7 @@ async function carregarEvolucaoPatrimonio(posicao){
 // ---------- Pizza: composição do patrimônio (e, ao clicar em FIIs/Ações, por ativo) ----------
 
 let posLancsPromise = null;
+let posTotalParcial = 0;
 let posChartPizza = null;
 let posPizzaDados = null;
 let posPizzaModo = 'geral';
@@ -5948,6 +5953,8 @@ async function carregarPizzaPatrimonio(posicao, saldoInvestimento){
   caixa += (btgAberto || 0) + (saldoInvestimento || 0);
   const rfEl = document.getElementById('pos-total-rf');
   if(rfEl) rfEl.textContent = fmtR$(rendaFixa);
+  const totEl = document.getElementById('pos-total');
+  if(totEl) totEl.textContent = fmtR$(posTotalParcial + rendaFixa);
 
   const ativos = lista => lista.filter(p => p.quantidade > 0 && p.valorAtual > 0)
     .map(p => ({ label: p.ticker, v: p.valorAtual })).sort((a, b) => b.v - a.v);
