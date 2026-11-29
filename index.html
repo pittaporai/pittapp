@@ -5613,43 +5613,49 @@ async function renderizarGraficosAtivo(){
   const hojeStr = new Date().toISOString().slice(0, 10);
   if(ativo && ativo.cotacaoAtual > 0) cotacao[hojeStr] = ativo.cotacaoAtual;
 
-  const dnum = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
-  const dstr = n => { const dt = new Date(n * 86400000); return String(dt.getUTCDate()).padStart(2, '0') + '/' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '/' + String(dt.getUTCFullYear()).slice(2); };
-  const ptsNeg = Object.keys(negociado).sort().map(d => ({ x: dnum(d), y: Number(negociado[d].toFixed(2)) }));
-  const ptsCot = Object.keys(cotacao).sort().map(d => ({ x: dnum(d), y: Number(cotacao[d].toFixed(2)) }));
-  // Conecta as duas linhas: a cotação parte do último preço negociado antes dela (ponto sem rótulo).
-  if(ptsNeg.length && ptsCot.length){
-    const ant = ptsNeg.filter(pt => pt.x < ptsCot[0].x).pop();
-    if(ant) ptsCot.unshift({ x: ant.x, y: ant.y, ponte: true });
+  const datas = Array.from(new Set([...Object.keys(negociado), ...Object.keys(cotacao)])).sort();
+  const labels1 = datas.map(fmtDia);
+  const dNeg = datas.map(d => d in negociado ? Number(negociado[d].toFixed(2)) : null);
+  const dCot = datas.map(d => d in cotacao ? Number(cotacao[d].toFixed(2)) : null);
+  // Conecta as linhas: a cotação parte do último preço negociado anterior à primeira cotação (ponto-ponte, sem rótulo).
+  const iCot0 = dCot.findIndex(v => v !== null);
+  let iPonte = -1;
+  if(iCot0 > 0){
+    for(let k = iCot0 - 1; k >= 0; k--){ if(dNeg[k] !== null){ iPonte = k; dCot[k] = dNeg[k]; break; } }
   }
+  // Rótulos da cotação: só de 3 em 3 pontos e o último, pra não amontoar.
+  const idxCot = dCot.map((v, i) => v !== null ? i : -1).filter(i => i >= 0 && i !== iPonte);
+  const mostraCot = new Set(idxCot.filter((i, n) => n % 3 === 0 || n === idxCot.length - 1));
 
+  window.__precoAux = { mostra: mostraCot, ponte: iPonte };
   const fmtBR = v => v === null || v === undefined ? '' : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   if(posChartPreco){
-    posChartPreco.data.datasets[0].data = ptsNeg;
-    posChartPreco.data.datasets[1].data = ptsCot;
+    posChartPreco.data.labels = labels1;
+    posChartPreco.data.datasets[0].data = dNeg;
+    posChartPreco.data.datasets[1].data = dCot;
     posChartPreco.update();
   } else {
     posChartPreco = new Chart(document.getElementById('pos-chart-preco').getContext('2d'), {
       type: 'line',
       data: {
+        labels: labels1,
         datasets: [
-          { label: 'Preço negociado', data: ptsNeg, borderColor: '#E8622C', backgroundColor: '#E8622C', pointRadius: 4, tension: 0.2, datalabels: { color: '#F2A37A', anchor: 'end', align: 'top', offset: 3, formatter: v => fmtBR(v.y) } },
-          { label: 'Cotação', data: ptsCot, borderColor: '#7A3B4A', backgroundColor: '#7A3B4A', borderDash: [5, 4], pointRadius: ctx => (ctx.raw && ctx.raw.ponte) ? 0 : 3, tension: 0.2, datalabels: { color: '#D19FAB', anchor: 'end', align: 'bottom', offset: 3, display: ctx => !(ctx.dataset.data[ctx.dataIndex] && ctx.dataset.data[ctx.dataIndex].ponte), formatter: v => fmtBR(v.y) } }
+          { label: 'Preço negociado', data: dNeg, borderColor: '#E8622C', backgroundColor: '#E8622C', pointRadius: 4, tension: 0.2, spanGaps: true, datalabels: { color: '#F2A37A', anchor: 'end', align: 'top', offset: 3, formatter: fmtBR } },
+          { label: 'Cotação', data: dCot, borderColor: '#7A3B4A', backgroundColor: '#7A3B4A', borderDash: [5, 4], pointRadius: ctx => ctx.dataIndex === window.__precoAux.ponte ? 0 : 3, tension: 0.2, spanGaps: true, datalabels: { color: '#D19FAB', anchor: 'end', align: 'bottom', offset: 3, display: ctx => window.__precoAux.mostra.has(ctx.dataIndex), formatter: fmtBR } }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        parsing: false,
         layout: { padding: { top: 22, right: 14, bottom: 6 } },
         scales: {
-          x: { type: 'linear', ticks: { color: '#9A9AA0', font: { size: 9 }, maxTicksLimit: 10, maxRotation: 0, callback: v => dstr(v) }, grid: { display: false } },
+          x: { ticks: { color: '#9A9AA0', font: { size: 9 }, maxRotation: 60, autoSkip: true }, grid: { display: false } },
           y: { ticks: { color: '#9A9AA0', font: { size: 9 }, callback: v => fmtBR(v) }, grid: { color: '#2A2A2E' } }
         },
         plugins: {
           legend: { labels: { color: '#F2F0EC', font: { size: 10.5 } } },
           datalabels: { clip: false, font: { size: 8, weight: '600' } },
-          tooltip: { callbacks: { title: items => items.length ? dstr(items[0].parsed.x) : '', label: c => c.dataset.label + ': R$ ' + fmtBR(c.parsed.y) } }
+          tooltip: { callbacks: { label: c => c.dataset.label + ': R$ ' + fmtBR(c.parsed.y) } }
         }
       },
       plugins: (typeof ChartDataLabels !== 'undefined') ? [ChartDataLabels] : []
