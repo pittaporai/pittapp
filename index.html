@@ -879,7 +879,7 @@
 
       <p class="chart-titulo" style="margin-top:22px;">Despesa Casa</p>
       <table class="receita-casa-table" style="table-layout:fixed;">
-        <colgroup><col style="width:34%;"><col style="width:22%;"><col style="width:22%;"><col style="width:22%;"></colgroup>
+        <colgroup><col style="width:28%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"><col style="width:18%;"></colgroup>
         <tbody id="despesa-casa-tbody"></tbody>
       </table>
 
@@ -3297,11 +3297,15 @@ async function carregarCasa(){
   const agora = new Date();
   const nowIso = agora.toISOString();
 
-  const [cotRes, cfgRes, ajusteRes] = await Promise.all([
+  const [cotRes, cfgRes, ajusteRes, ajusteCasaRes] = await Promise.all([
     sb.from('cotacoes_mensais').select('moeda, ano, mes, taxa_media'),
     sb.from('config').select('chave, valor'),
-    sb.from('casa_ajustes_manuais').select('mes, campo, valor, motivo')
+    sb.from('casa_ajustes_manuais').select('mes, campo, valor, motivo'),
+    sb.from('casa_ajuste_casa').select('mes, valor')
   ]);
+  // Ajuste Casa: valor fixo do mês que passa da despesa rateada da Michelle para o Matheus.
+  const ajusteCasaPorMes = {};
+  (ajusteCasaRes.data || []).forEach(a => { ajusteCasaPorMes[a.mes] = Number(a.valor); });
 
   // Sem paginação, o Supabase corta em 1000 linhas por padrão — com 7000+
   // lançamentos migrados, isso deixava a aba inteira zerada (a fatia de 1000
@@ -3402,9 +3406,10 @@ async function carregarCasa(){
     const totalRenda = m.rendaMatheus + rendaMichelle;
     const pctMatheus = totalRenda > 0 ? (m.rendaMatheus / totalRenda) : 0.5;
     const rateadoMatheus = m.despesaCasa * pctMatheus;
-    const delta = rateadoMatheus - m.realMatheus;
+    const ajusteCasa = ajusteCasaPorMes[chave] || 0;
+    const delta = rateadoMatheus + ajusteCasa - m.realMatheus;
     acumulado += delta;
-    return { chave, despesaCasa: m.despesaCasa, rateadoMatheus, realMatheus: m.realMatheus, realMichelle: m.realMichelle, delta, acumulado, rendaMatheus: m.rendaMatheus, rendaMichelle, pctMatheus };
+    return { chave, ajusteCasa, despesaCasa: m.despesaCasa, rateadoMatheus, realMatheus: m.realMatheus, realMichelle: m.realMichelle, delta, acumulado, rendaMatheus: m.rendaMatheus, rendaMichelle, pctMatheus };
   });
 
   casaMeses = linhas;
@@ -3615,17 +3620,20 @@ function renderReceitaCasa(){
     const rateadaMatheus = despesaCasa * pctM;
     const rateadaMichelle = despesaCasa - rateadaMatheus;
 
+    // Ajuste Casa: sobe pro Matheus e desce pra Michelle (soma zero no total). Casômetro = Real − (Rateada + Ajuste).
+    const ajusteCasa = linha ? (linha.ajusteCasa || 0) : 0;
     const celDelta = d => `<td style="text-align:right;color:${corDelta(d)};">${Math.abs(d) < 0.01 ? '–' : fmtDre(d)}</td>`;
-    const linhaDesp = (label, rateada, real, total) => {
+    const celAjuste = a => `<td style="text-align:right;">${Math.abs(a) < 0.01 ? '–' : fmtDre(a)}</td>`;
+    const linhaDesp = (label, rateada, real, ajuste, total) => {
       const cls = total ? ' class="receita-casa-footer"' : '';
       const pad = total ? '' : 'padding-left:14px;';
-      return `<tr${cls}><td style="${pad}">${label}</td><td style="text-align:right;">${fmtDre(rateada)}</td><td style="text-align:right;">${fmtDre(real)}</td>${celDelta(real - rateada)}</tr>`;
+      return `<tr${cls}><td style="${pad}">${label}</td><td style="text-align:right;">${fmtDre(rateada)}</td><td style="text-align:right;">${fmtDre(real)}</td>${celAjuste(ajuste)}${celDelta(real - (rateada + ajuste))}</tr>`;
     };
 
-    let htmlDespesa = `<tr class="receita-casa-header"><td></td><td style="text-align:right;">Rateada</td><td style="text-align:right;">Real</td><td style="text-align:right;">Delta</td></tr>`;
-    htmlDespesa += linhaDesp('Despesa Casa', despesaCasa, realMatheus + realMichelle, true);
-    if(Math.abs(rateadaMatheus) >= 0.01 || Math.abs(realMatheus) >= 0.01) htmlDespesa += linhaDesp('Despesa Matheus', rateadaMatheus, realMatheus, false);
-    if(Math.abs(rateadaMichelle) >= 0.01 || Math.abs(realMichelle) >= 0.01) htmlDespesa += linhaDesp('Despesa Michelle', rateadaMichelle, realMichelle, false);
+    let htmlDespesa = `<tr class="receita-casa-header"><td></td><td style="text-align:right;">Rateada</td><td style="text-align:right;">Real</td><td style="text-align:right;">Ajuste Casa</td><td style="text-align:right;">Casômetro</td></tr>`;
+    htmlDespesa += linhaDesp('Despesa Casa', despesaCasa, realMatheus + realMichelle, 0, true);
+    if(Math.abs(rateadaMatheus) >= 0.01 || Math.abs(realMatheus) >= 0.01 || Math.abs(ajusteCasa) >= 0.01) htmlDespesa += linhaDesp('Despesa Matheus', rateadaMatheus, realMatheus, ajusteCasa, false);
+    if(Math.abs(rateadaMichelle) >= 0.01 || Math.abs(realMichelle) >= 0.01 || Math.abs(ajusteCasa) >= 0.01) htmlDespesa += linhaDesp('Despesa Michelle', rateadaMichelle, realMichelle, -ajusteCasa, false);
     despesaTbody.innerHTML = htmlDespesa;
   }
 }
