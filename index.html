@@ -140,6 +140,25 @@
   .dre-table:not(.casa-table) th, .dre-table:not(.casa-table) td{border-right:1px solid #fff;border-bottom:1px solid #fff;}
   .dre-table:not(.casa-table) th:last-child, .dre-table:not(.casa-table) td:last-child{border-right:none;}
   .dre-row-l1 td:first-child::before, .dre-row-l2 td:first-child::before{font-size:15px !important;line-height:1;vertical-align:-1px;}
+
+  /* Orçamento 2027 (visão adicional, só leitura) */
+  .o27-wrap{overflow-x:auto;}
+  .o27-table{width:100%;border-collapse:separate;border-spacing:0;font-size:10.5px;border-radius:10px;overflow:hidden;}
+  .o27-table th, .o27-table td{padding:7px 5px;white-space:nowrap;text-align:right;border-right:1px solid #fff;border-bottom:1px solid #fff;}
+  .o27-table th:first-child, .o27-table td:first-child{text-align:left;white-space:normal;min-width:112px;max-width:150px;position:sticky;left:0;background:inherit;z-index:1;}
+  .o27-table th{background:#000;color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.02em;text-align:center;line-height:1.25;}
+  .o27-table th.o27-th-orc{background:#E97132;}
+  .o27-table th.o27-th-delta{background:#7A3B4A;}
+  .o27-table th.o27-th-dono{background:#3A3A3E;}
+  .o27-l1{background:#000;color:#fff;font-weight:700;cursor:pointer;}
+  .o27-l2{background:#808080;color:#fff;font-weight:700;cursor:pointer;}
+  .o27-l3{background:#E8E8E8;color:#808080;cursor:pointer;}
+  .o27-l3 td:first-child{padding-left:14px;}
+  .o27-l1 td:first-child::before, .o27-l2 td:first-child::before{content:'▸ ';display:inline-block;font-size:15px;line-height:1;vertical-align:-1px;}
+  .o27-l1.aberto td:first-child::before, .o27-l2.aberto td:first-child::before{content:'▾ ';}
+  .o27-res{background:#E97132;color:#fff;font-weight:700;}
+  .o27-hide{display:none;}
+  .o27-sel td:first-child{box-shadow:inset 3px 0 0 var(--orange);}
   tfoot .dre-row-resultado{background:#000;color:#fff;font-weight:700;}
   tfoot .dre-row-resultado td:nth-child(4){background:#E97132;color:#fff;}
   tfoot .dre-row-resultado td:nth-child(5){background:#7A3B4A;color:#fff;}
@@ -395,6 +414,7 @@
       <p class="menu-section">Resumos</p>
       <button id="menu-btn-resumo" onclick="irParaView('resumo')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Resumo</button>
       <button id="menu-btn-dre" onclick="irParaView('dre')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V7"/><path d="M18 17v-3"/></svg>Orçamento</button>
+      <button id="menu-btn-orc27" onclick="irParaView('orc27')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Orçamento 2027</button>
       <button id="menu-btn-casa" onclick="irParaView('casa')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Rateio Casa</button>
       <button id="menu-btn-fatura-btg" onclick="irParaView('fatura-btg')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>Fatura BTG</button>
       <button id="menu-btn-posicao" onclick="irParaView('posicao')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Investimentos</button>
@@ -873,6 +893,64 @@
           <tbody id="dre-anal-tbody"></tbody>
           <tfoot id="dre-anal-tfoot"></tfoot>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-orc27" class="view">
+    <div class="card">
+      <h1>PittApp</h1>
+      <p class="sub">Orçamento 2027</p>
+
+      <div class="field">
+        <label>Categoria</label>
+        <select id="o27-cat" onchange="recalcularOrc27()">
+          <option value="Todos">Todos</option>
+          <option value="Casa">Casa</option>
+          <option value="Matheus">Matheus</option>
+          <option value="Michelle">Michelle</option>
+        </select>
+      </div>
+
+      <div class="o27-wrap">
+        <table class="o27-table" id="o27-table">
+          <thead id="o27-thead"></thead>
+          <tbody id="o27-tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="chart-titulo laranja" style="margin-top:28px;">Realizado 2026 x Orçado 2027 por mês</p>
+      <div class="lf-row">
+        <div class="field">
+          <label>Fluxo</label>
+          <select id="o27-fluxo" onchange="onO27FluxoChange()">
+            <option value="saida">Despesas</option>
+            <option value="entrada">Receitas</option>
+            <option value="resultado">Resultado (Receitas − Despesas)</option>
+          </select>
+        </div>
+      </div>
+      <div class="lf-row" id="o27-linha-grupo">
+        <div class="field">
+          <label>Grupo</label>
+          <select id="o27-grupo" onchange="onO27GrupoChange()"></select>
+        </div>
+        <div class="field">
+          <label>Subgrupo</label>
+          <select id="o27-sub" onchange="atualizarGraficoO27()">
+            <option value="">Todos (grupo inteiro)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="destaque-sub" style="margin:14px 0 4px;">
+        <div class="destaque-sub-item"><span class="lbl">Realizado 2026</span><span class="num" id="o27-card-real" style="color:var(--orange);">–</span></div>
+        <div class="destaque-sub-item"><span class="lbl">Orçado 2027</span><span class="num" id="o27-card-orc">–</span></div>
+        <div class="destaque-sub-item"><span class="lbl">Δ</span><span class="num" id="o27-card-delta">–</span></div>
+      </div>
+
+      <div style="position:relative;height:230px;margin-top:12px;">
+        <canvas id="o27-chart"></canvas>
       </div>
     </div>
   </div>
@@ -1723,6 +1801,7 @@ function irParaView(nome){
   document.getElementById('menu-btn-lancar').classList.toggle('active', nome === 'lancar');
   document.getElementById('menu-btn-resumo').classList.toggle('active', nome === 'resumo');
   document.getElementById('menu-btn-dre').classList.toggle('active', nome === 'dre');
+  document.getElementById('menu-btn-orc27').classList.toggle('active', nome === 'orc27');
   document.getElementById('menu-btn-casa').classList.toggle('active', nome === 'casa');
   document.getElementById('menu-btn-fatura-btg').classList.toggle('active', nome === 'fatura-btg');
   document.getElementById('menu-btn-lancamentos').classList.toggle('active', nome === 'lancamentos');
@@ -1746,6 +1825,9 @@ function irParaView(nome){
   }
   if(nome === 'dre'){
     carregarDRE();
+  }
+  if(nome === 'orc27'){
+    carregarOrc27();
   }
   if(nome === 'casa' && !casaCarregado){
     carregarCasa();
@@ -2938,6 +3020,287 @@ function recalcularDre(){
   popularFiltrosDreChart();
 }
 
+// ===== Orçamento 2027 (visão adicional, só leitura) =====
+// Compara Realizado 2026 (lançamentos) com Orçado 2027 (tabela orcamento_2027, importada da planilha).
+const O27_DONOS = ['Casa', 'Matheus', 'Michelle'];
+let o27Orc = [];
+let o27Lancs = [];
+let o27Modelo = null;
+let o27Chart = null;
+let o27Carregado = false;
+const o27Aberto1 = new Set(['saida']);
+const o27Aberto2 = new Set();
+let o27Refs = [];
+let o27Sel = null;
+
+const o27Zeros = () => Array(12).fill(0);
+const o27Soma = (a, b) => a.map((v, i) => v + (b[i] || 0));
+const o27Tot = a => a.reduce((s, v) => s + v, 0);
+const o27Loc = (a, b) => String(a).localeCompare(String(b), 'pt-BR');
+
+async function carregarOrc27(){
+  const tbody = document.getElementById('o27-tbody');
+  if(!o27Carregado) tbody.innerHTML = '<tr><td style="text-align:center;color:var(--muted);">Carregando...</td></tr>';
+
+  const { data: orc, error } = await sb.from('orcamento_2027').select('dono, fluxo, grupo, subgrupo, meses');
+  if(error){
+    tbody.innerHTML = '<tr><td style="color:var(--red);">Erro: ' + error.message + '</td></tr>';
+    return;
+  }
+  o27Orc = orc || [];
+
+  const [cotRes, cfgRes] = await Promise.all([
+    sb.from('cotacoes_mensais').select('moeda, ano, mes, taxa_media'),
+    sb.from('config').select('chave, valor')
+  ]);
+
+  let raw = [];
+  const PAGE = 1000;
+  for(let from = 0; ; from += PAGE){
+    const { data: pagina, error: ep } = await sb.from('lancamentos')
+      .select('fluxo, valor, moeda, data_hora, dono, observacao, categorias(nome, grupo)')
+      .gte('data_hora', DRE_ANO + '-01-01T00:00:00')
+      .lt('data_hora', (DRE_ANO + 1) + '-01-01T00:00:00')
+      .order('id')
+      .range(from, from + PAGE - 1);
+    if(ep){
+      tbody.innerHTML = '<tr><td style="color:var(--red);">Erro: ' + ep.message + '</td></tr>';
+      return;
+    }
+    raw = raw.concat(pagina);
+    if(pagina.length < PAGE) break;
+  }
+  o27Lancs = prepararLancDre(raw, cotRes.data || [], cfgRes.data || []);
+  o27Carregado = true;
+  recalcularOrc27();
+}
+
+function o27MontarModelo(cat){
+  const donos = cat === 'Todos' ? O27_DONOS : [cat];
+  const folhas = {};
+  const get = (f, g, n) => {
+    const k = f + '|' + g + '|' + n;
+    if(!folhas[k]) folhas[k] = { fluxo: f, g, n, orc: o27Zeros(), real: o27Zeros(), orcDono: { Casa: 0, Matheus: 0, Michelle: 0 } };
+    return folhas[k];
+  };
+  o27Orc.forEach(r => {
+    if(!donos.includes(r.dono)) return;
+    const l = get(r.fluxo, r.grupo, r.subgrupo);
+    const m = (r.meses || []).map(Number);
+    l.orc = o27Soma(l.orc, m);
+    l.orcDono[r.dono] += o27Tot(m);
+  });
+  o27Lancs.forEach(x => {
+    if(!donos.includes(x.d)) return;
+    const brl = x.f === 'entrada' ? x.s : -x.s;
+    const l = get(x.f, x.g, x.n);
+    l.real[x.m] += brl;
+  });
+
+  const novoNo = desc => ({ desc, orc: o27Zeros(), real: o27Zeros(), orcDono: { Casa: 0, Matheus: 0, Michelle: 0 }, filhos: [] });
+  const somaNo = (pai, f) => {
+    pai.orc = o27Soma(pai.orc, f.orc);
+    pai.real = o27Soma(pai.real, f.real);
+    O27_DONOS.forEach(d => { pai.orcDono[d] += f.orcDono[d]; });
+  };
+  const fluxos = {};
+  ['entrada', 'saida'].forEach(f => { fluxos[f] = novoNo(f === 'entrada' ? 'Entradas' : 'Saídas'); fluxos[f].fluxo = f; });
+  Object.values(folhas).forEach(l => {
+    if(Math.abs(o27Tot(l.orc)) < 0.005 && Math.abs(o27Tot(l.real)) < 0.005) return;
+    const raiz = fluxos[l.fluxo];
+    if(!raiz) return;
+    let g = raiz.filhos.find(x => x.desc === l.g);
+    if(!g){ g = novoNo(l.g); g.fluxo = l.fluxo; raiz.filhos.push(g); }
+    const folha = novoNo(l.n);
+    folha.fluxo = l.fluxo; folha.grupo = l.g;
+    folha.orc = l.orc; folha.real = l.real; folha.orcDono = l.orcDono;
+    g.filhos.push(folha);
+    somaNo(g, folha);
+    somaNo(raiz, folha);
+  });
+  Object.values(fluxos).forEach(r => {
+    r.filhos.sort((a, b) => o27Loc(a.desc, b.desc));
+    r.filhos.forEach(g => g.filhos.sort((a, b) => o27Loc(a.desc, b.desc)));
+  });
+  return { cat, fluxos };
+}
+
+function o27Delta(orc, real, fluxo){
+  const d = orc - real;
+  const bom = fluxo === 'saida' ? d <= 0 : d >= 0;
+  const cor = bom ? 'var(--green)' : 'var(--red)';
+  const glifo = d >= 0 ? '▲' : '▼';
+  return `<span style="color:${cor};font-size:10px;margin-right:4px;">${glifo}</span>${fmtDre(d)}`;
+}
+
+function recalcularOrc27(){
+  const cat = document.getElementById('o27-cat').value || 'Todos';
+  o27Modelo = o27MontarModelo(cat);
+  renderizarTabelaO27();
+  popularFiltrosO27();
+}
+
+function renderizarTabelaO27(){
+  if(!o27Modelo) return;
+  const todos = o27Modelo.cat === 'Todos';
+  document.getElementById('o27-thead').innerHTML = '<tr><th>Descrição</th><th>Realizado 2026</th><th class="o27-th-orc">Orçado 2027</th><th class="o27-th-delta">Δ</th>' +
+    (todos ? '<th class="o27-th-dono">Casa</th><th class="o27-th-dono">Matheus</th><th class="o27-th-dono">Michelle</th>' : '') + '</tr>';
+  document.getElementById('o27-table').style.minWidth = todos ? '600px' : '';
+
+  o27Refs = [];
+  const ref = p => { o27Refs.push(p); return o27Refs.length - 1; };
+  const selCls = p => (o27Sel && o27Sel.fluxo === p.fluxo && o27Sel.g === (p.g || '') && o27Sel.n === (p.n || '')) ? ' o27-sel' : '';
+  const cels = (no, fluxo) => {
+    const real = o27Tot(no.real), orc = o27Tot(no.orc);
+    return `<td>${fmtDre(real)}</td><td>${fmtDre(orc)}</td><td style="white-space:nowrap;">${o27Delta(orc, real, fluxo)}</td>` +
+      (todos ? O27_DONOS.map(d => `<td>${fmtDre(no.orcDono[d])}</td>`).join('') : '');
+  };
+
+  let html = '';
+  const res = { orc: o27Zeros(), real: o27Zeros(), orcDono: { Casa: 0, Matheus: 0, Michelle: 0 } };
+  ['entrada', 'saida'].forEach(f => {
+    const r1 = o27Modelo.fluxos[f];
+    const sinal = f === 'entrada' ? 1 : -1;
+    res.orc = o27Soma(res.orc, r1.orc.map(v => v * sinal));
+    res.real = o27Soma(res.real, r1.real.map(v => v * sinal));
+    O27_DONOS.forEach(d => { res.orcDono[d] += r1.orcDono[d] * sinal; });
+    const a1 = o27Aberto1.has(f);
+    html += `<tr class="o27-l1${a1 ? ' aberto' : ''}${selCls({ fluxo: f })}" onclick="cliqueO27(${ref({ nivel: 1, fluxo: f })})"><td>${r1.desc}</td>${cels(r1, f)}</tr>`;
+    r1.filhos.forEach(r2 => {
+      const k2 = f + '|' + r2.desc;
+      const a2 = o27Aberto2.has(k2);
+      html += `<tr class="o27-l2${a2 ? ' aberto' : ''}${a1 ? '' : ' o27-hide'}${selCls({ fluxo: f, g: r2.desc })}" onclick="cliqueO27(${ref({ nivel: 2, fluxo: f, g: r2.desc })})"><td>${r2.desc}</td>${cels(r2, f)}</tr>`;
+      r2.filhos.forEach(r3 => {
+        html += `<tr class="o27-l3${(a1 && a2) ? '' : ' o27-hide'}${selCls({ fluxo: f, g: r2.desc, n: r3.desc })}" onclick="cliqueO27(${ref({ nivel: 3, fluxo: f, g: r2.desc, n: r3.desc })})"><td>${r3.desc}</td>${cels(r3, f)}</tr>`;
+      });
+    });
+  });
+  const rr = o27Tot(res.real), ro = o27Tot(res.orc);
+  html += `<tr class="o27-res"><td>Resultado</td><td>${fmtDre(rr)}</td><td>${fmtDre(ro)}</td><td style="white-space:nowrap;">${o27Delta(ro, rr, 'entrada')}</td>` +
+    (todos ? O27_DONOS.map(d => `<td>${fmtDre(res.orcDono[d])}</td>`).join('') : '') + '</tr>';
+  document.getElementById('o27-tbody').innerHTML = html;
+}
+
+function cliqueO27(i){
+  const p = o27Refs[i];
+  if(p.nivel === 1){
+    if(o27Aberto1.has(p.fluxo)) o27Aberto1.delete(p.fluxo); else o27Aberto1.add(p.fluxo);
+  } else if(p.nivel === 2){
+    const k = p.fluxo + '|' + p.g;
+    if(o27Aberto2.has(k)) o27Aberto2.delete(k); else o27Aberto2.add(k);
+  }
+  o27Sel = { fluxo: p.fluxo, g: p.g || '', n: p.n || '' };
+  // Sincroniza o gráfico com a linha clicada
+  document.getElementById('o27-fluxo').value = p.fluxo;
+  popularFiltrosO27(p.g || '', p.n || '');
+  renderizarTabelaO27();
+}
+
+function popularFiltrosO27(grupoSel, subSel){
+  const fluxo = document.getElementById('o27-fluxo').value;
+  const linhaGrupo = document.getElementById('o27-linha-grupo');
+  const selG = document.getElementById('o27-grupo');
+  const selS = document.getElementById('o27-sub');
+  if(fluxo === 'resultado'){
+    linhaGrupo.style.display = 'none';
+    selG.innerHTML = '';
+    selS.innerHTML = '<option value="">Todos (grupo inteiro)</option>';
+    atualizarGraficoO27();
+    return;
+  }
+  linhaGrupo.style.display = '';
+  const grupos = o27Modelo.fluxos[fluxo].filhos.map(g => g.desc);
+  const atual = grupoSel !== undefined ? grupoSel : selG.value;
+  selG.innerHTML = '<option value="">Todos os grupos</option>' + grupos.map(g => `<option value="${g.replace(/"/g, '&quot;')}">${g}</option>`).join('');
+  selG.value = grupos.includes(atual) ? atual : '';
+  popularSubO27(subSel);
+}
+
+function popularSubO27(subSel){
+  const fluxo = document.getElementById('o27-fluxo').value;
+  const g = document.getElementById('o27-grupo').value;
+  const selS = document.getElementById('o27-sub');
+  let subs = [];
+  if(g){
+    const no = o27Modelo.fluxos[fluxo].filhos.find(x => x.desc === g);
+    subs = no ? no.filhos.map(x => x.desc) : [];
+  }
+  const atual = subSel !== undefined ? subSel : selS.value;
+  selS.innerHTML = '<option value="">Todos (grupo inteiro)</option>' + subs.map(s => `<option value="${s.replace(/"/g, '&quot;')}">${s}</option>`).join('');
+  selS.value = subs.includes(atual) ? atual : '';
+  atualizarGraficoO27();
+}
+
+function onO27FluxoChange(){
+  o27Sel = null;
+  popularFiltrosO27('', '');
+  renderizarTabelaO27();
+}
+function onO27GrupoChange(){
+  popularSubO27('');
+}
+
+function atualizarGraficoO27(){
+  if(!o27Modelo) return;
+  const fluxo = document.getElementById('o27-fluxo').value;
+  const g = document.getElementById('o27-grupo').value;
+  const s = document.getElementById('o27-sub').value;
+  let orc, real;
+  if(fluxo === 'resultado'){
+    const e = o27Modelo.fluxos.entrada, sd = o27Modelo.fluxos.saida;
+    orc = e.orc.map((v, i) => v - sd.orc[i]);
+    real = e.real.map((v, i) => v - sd.real[i]);
+  } else {
+    let no = o27Modelo.fluxos[fluxo];
+    if(g){
+      no = no.filhos.find(x => x.desc === g) || no;
+      if(s && no.filhos) no = no.filhos.find(x => x.desc === s) || no;
+    }
+    orc = no.orc; real = no.real;
+  }
+  const to = o27Tot(orc), tr = o27Tot(real);
+  document.getElementById('o27-card-real').textContent = fmtDre(tr);
+  document.getElementById('o27-card-orc').textContent = fmtDre(to);
+  document.getElementById('o27-card-delta').innerHTML = o27Delta(to, tr, fluxo === 'saida' ? 'saida' : 'entrada');
+
+  const fmtLbl = v => v ? fmtDre(v) : '';
+  const maxV = Math.max(0, ...orc, ...real);
+  const labels = NOMES_MES_CURTO;
+  if(o27Chart){
+    o27Chart.data.datasets[0].data = real;
+    o27Chart.data.datasets[1].data = orc;
+    o27Chart.options.scales.y.suggestedMax = maxV * 1.18;
+    o27Chart.update();
+  } else {
+    const ctx = document.getElementById('o27-chart').getContext('2d');
+    o27Chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Realizado 2026', data: real, backgroundColor: '#E8622C' },
+          { label: 'Orçado 2027', data: orc, backgroundColor: '#7A3B4A' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 22 } },
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: { ticks: { color: '#9A9AA0', font: { size: 10 } }, grid: { display: false } },
+          y: { suggestedMax: maxV * 1.18, ticks: { color: '#9A9AA0', font: { size: 9 }, callback: v => fmtDre(v) }, grid: { color: '#2A2A2E' } }
+        },
+        plugins: {
+          legend: { labels: { color: '#F2F0EC', font: { size: 10.5 } } },
+          datalabels: { color: '#F2F0EC', anchor: 'end', align: 'end', clip: false, rotation: -90, font: { size: 9, weight: '700' }, formatter: fmtLbl }
+        }
+      },
+      plugins: (typeof ChartDataLabels !== 'undefined') ? [ChartDataLabels] : []
+    });
+  }
+}
+
 let dreOrdenarPorDelta = false;
 
 function toggleDreOrdenacao(){
@@ -3322,7 +3685,7 @@ function atualizarGraficosDre(){
 // ---------- Casa (Acerto de Contas) ----------
 
 const CASA_RECEITA_MATHEUS = ['Salário', 'Benefício'];
-const CASA_RECEITA_MICHELLE = ['Salário', 'Consulta', 'Consultoria', 'Avaliação', 'Mima Café', 'Entradas Diversas'];
+const CASA_RECEITA_MICHELLE = ['Salário', 'Consulta', 'Consultoria', 'Avaliação', 'Marmitas', 'Mima Café', 'Entradas Diversas'];
 // Redutoras da receita Consulta da Michelle — só essas 3 subcategorias específicas
 // (não o grupo "Custos Nutri" inteiro, e sem "Empreender").
 const CASA_REDUTORES_MICHELLE = ['Aluguel de Sala', 'CRN', 'Software Nutrição'];
