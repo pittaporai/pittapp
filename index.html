@@ -159,6 +159,21 @@
   .o27-res{background:#E97132;color:#fff;font-weight:700;}
   .o27-hide{display:none;}
   .o27-sel td:first-child{box-shadow:inset 3px 0 0 var(--orange);}
+
+  /* Lista de Compras */
+  .cp-item{display:flex;align-items:center;gap:10px;background:var(--panel-2);border-radius:12px;padding:10px 10px;margin-bottom:8px;}
+  .cp-chk{width:24px;height:24px;min-width:24px;border-radius:6px;border:2px solid #5A5A60;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#151517;font-size:15px;font-weight:800;padding:0;}
+  .cp-chk.on{background:var(--orange);border-color:var(--orange);}
+  .cp-txt{flex:1;min-width:0;}
+  .cp-nome{font-weight:700;font-size:14px;overflow-wrap:anywhere;}
+  .cp-meta{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .cp-item.comprado .cp-nome{text-decoration:line-through;color:var(--muted);}
+  .cp-item.comprado{opacity:.7;}
+  .cp-btn{width:30px;height:30px;min-width:30px;border-radius:50%;border:none;background:var(--panel);color:var(--muted);cursor:pointer;font-size:14px;padding:0;display:flex;align-items:center;justify-content:center;}
+  .cp-vazio{text-align:center;color:var(--muted);font-size:13px;padding:6px 0 10px;}
+  .cp-add{display:flex;gap:8px;margin-top:6px;}
+  .cp-add input{flex:1;font-size:16px;}
+  .cp-add button{width:44px;height:44px;min-width:44px;border-radius:12px;border:none;background:var(--orange);color:#151517;font-size:24px;font-weight:700;cursor:pointer;padding:0;}
   tfoot .dre-row-resultado{background:#000;color:#fff;font-weight:700;}
   tfoot .dre-row-resultado td:nth-child(4){background:#E97132;color:#fff;}
   tfoot .dre-row-resultado td:nth-child(5){background:#7A3B4A;color:#fff;}
@@ -414,7 +429,6 @@
       <p class="menu-section">Resumos</p>
       <button id="menu-btn-resumo" onclick="irParaView('resumo')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Resumo</button>
       <button id="menu-btn-dre" onclick="irParaView('dre')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V7"/><path d="M18 17v-3"/></svg>Orçamento</button>
-      <button id="menu-btn-orc27" onclick="irParaView('orc27')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Orçamento 2027</button>
       <button id="menu-btn-casa" onclick="irParaView('casa')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Rateio Casa</button>
       <button id="menu-btn-fatura-btg" onclick="irParaView('fatura-btg')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>Fatura BTG</button>
       <button id="menu-btn-posicao" onclick="irParaView('posicao')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Investimentos</button>
@@ -431,6 +445,10 @@
       <button id="menu-btn-historico" onclick="irParaView('historico')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Histórico Investimentos</button>
       <button id="menu-btn-historico-cripto" onclick="irParaView('historico-cripto')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5h3.2a1.7 1.7 0 0 1 0 3.5H9.5h3.7a1.8 1.8 0 0 1 0 3.5H9.5M9.5 8.5v7M11.5 7v1.5M11.5 15.5V17"/></svg>Histórico Cripto</button>
       <button id="menu-btn-historico-treinos" onclick="irParaView('historico-treinos')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>Histórico Treinos</button>
+
+      <p class="menu-section">Outros</p>
+      <button id="menu-btn-orc27" onclick="irParaView('orc27')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Orçamento 2027</button>
+      <button id="menu-btn-compras" onclick="irParaView('compras')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Lista de Compras</button>
 
       <p class="menu-section">Ajustes</p>
       <button id="menu-btn-ajustes" onclick="irParaView('ajustes')"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar FIIs e Ações</button>
@@ -893,6 +911,33 @@
           <tbody id="dre-anal-tbody"></tbody>
           <tfoot id="dre-anal-tfoot"></tfoot>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-compras" class="view sem-priv">
+    <div class="card">
+      <h1>PittApp</h1>
+      <p class="sub">Lista de Compras</p>
+      <p class="r-hint" style="text-align:center;margin-top:-6px;">Itens duráveis (não é mercado). A lista é compartilhada: o que um altera aparece para o outro.</p>
+
+      <p class="chart-titulo laranja" id="cp-tit-curto">Curto prazo</p>
+      <div id="cp-lista-curto"></div>
+      <div class="cp-add">
+        <input id="cp-novo-curto" placeholder="Novo item de curto prazo" maxlength="200" onkeydown="if(event.key==='Enter') adicionarCompra('curto')" />
+        <button type="button" onclick="adicionarCompra('curto')">+</button>
+      </div>
+
+      <p class="chart-titulo laranja" id="cp-tit-longo" style="margin-top:26px;">Longo prazo</p>
+      <div id="cp-lista-longo"></div>
+      <div class="cp-add">
+        <input id="cp-novo-longo" placeholder="Novo item de longo prazo" maxlength="200" onkeydown="if(event.key==='Enter') adicionarCompra('longo')" />
+        <button type="button" onclick="adicionarCompra('longo')">+</button>
+      </div>
+
+      <div id="cp-comprados-wrap" style="display:none;">
+        <p class="chart-titulo" style="margin-top:26px;">Comprados</p>
+        <div id="cp-lista-comprados"></div>
       </div>
     </div>
   </div>
@@ -1802,6 +1847,7 @@ function irParaView(nome){
   document.getElementById('menu-btn-resumo').classList.toggle('active', nome === 'resumo');
   document.getElementById('menu-btn-dre').classList.toggle('active', nome === 'dre');
   document.getElementById('menu-btn-orc27').classList.toggle('active', nome === 'orc27');
+  document.getElementById('menu-btn-compras').classList.toggle('active', nome === 'compras');
   document.getElementById('menu-btn-casa').classList.toggle('active', nome === 'casa');
   document.getElementById('menu-btn-fatura-btg').classList.toggle('active', nome === 'fatura-btg');
   document.getElementById('menu-btn-lancamentos').classList.toggle('active', nome === 'lancamentos');
@@ -1828,6 +1874,11 @@ function irParaView(nome){
   }
   if(nome === 'orc27'){
     carregarOrc27();
+  }
+  if(nome === 'compras'){
+    abrirCompras();
+  } else {
+    fecharCompras();
   }
   if(nome === 'casa' && !casaCarregado){
     carregarCasa();
@@ -3020,6 +3071,116 @@ function recalcularDre(){
   popularFiltrosDreChart();
 }
 
+// ===== Lista de Compras (compartilhada: Matheus e Michelle, em tempo real) =====
+let comprasItens = [];
+let comprasCanal = null;
+
+const cpEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+async function abrirCompras(){
+  await garantirPerfil();
+  await carregarCompras();
+  if(!comprasCanal){
+    comprasCanal = sb.channel('compras-casal')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'compras' }, () => { carregarCompras(); })
+      .subscribe();
+  }
+}
+
+function fecharCompras(){
+  if(comprasCanal){
+    sb.removeChannel(comprasCanal);
+    comprasCanal = null;
+  }
+}
+
+async function carregarCompras(){
+  const { data, error } = await sb.from('compras').select('*').order('criado_em', { ascending: true });
+  if(error){
+    document.getElementById('cp-lista-curto').innerHTML = '<p class="cp-vazio" style="color:var(--red);">Erro: ' + cpEsc(error.message) + '</p>';
+    return;
+  }
+  comprasItens = data || [];
+  renderizarCompras();
+}
+
+function cpItemHtml(it, comprado){
+  const meta = comprado
+    ? (it.prazo === 'curto' ? 'Curto prazo' : 'Longo prazo') + (it.comprado_por ? ' · marcado por ' + cpEsc(it.comprado_por) : '')
+    : (it.criado_por ? 'adicionado por ' + cpEsc(it.criado_por) : '');
+  const destino = it.prazo === 'curto' ? 'longo' : 'curto';
+  const acoesExtra = comprado ? '' : `
+    <button type="button" class="cp-btn" title="Editar" onclick="editarCompra('${it.id}')">✎</button>
+    <button type="button" class="cp-btn" title="Mover para ${destino === 'curto' ? 'curto' : 'longo'} prazo" onclick="moverCompra('${it.id}', '${destino}')">${destino === 'curto' ? '⇧' : '⇩'}</button>`;
+  return `<div class="cp-item${comprado ? ' comprado' : ''}">
+    <button type="button" class="cp-chk${comprado ? ' on' : ''}" onclick="alternarCompra('${it.id}', ${!comprado})">${comprado ? '✓' : ''}</button>
+    <div class="cp-txt"><div class="cp-nome">${cpEsc(it.texto)}</div>${meta ? `<div class="cp-meta">${meta}</div>` : ''}</div>
+    ${acoesExtra}
+    <button type="button" class="cp-btn" title="Remover" onclick="removerCompra('${it.id}')">✕</button>
+  </div>`;
+}
+
+function renderizarCompras(){
+  const pend = p => comprasItens.filter(i => !i.comprado && i.prazo === p);
+  const curto = pend('curto'), longo = pend('longo');
+  const comprados = comprasItens.filter(i => i.comprado).sort((a, b) => new Date(b.comprado_em || 0) - new Date(a.comprado_em || 0));
+  document.getElementById('cp-tit-curto').textContent = 'Curto prazo · ' + curto.length;
+  document.getElementById('cp-tit-longo').textContent = 'Longo prazo · ' + longo.length;
+  document.getElementById('cp-lista-curto').innerHTML = curto.length ? curto.map(i => cpItemHtml(i, false)).join('') : '<p class="cp-vazio">Nada por aqui.</p>';
+  document.getElementById('cp-lista-longo').innerHTML = longo.length ? longo.map(i => cpItemHtml(i, false)).join('') : '<p class="cp-vazio">Nada por aqui.</p>';
+  document.getElementById('cp-comprados-wrap').style.display = comprados.length ? '' : 'none';
+  document.getElementById('cp-lista-comprados').innerHTML = comprados.map(i => cpItemHtml(i, true)).join('');
+}
+
+function cpNomeAtual(){ return (perfilAtual && perfilAtual.nome) || null; }
+
+async function adicionarCompra(prazo){
+  const inp = document.getElementById('cp-novo-' + prazo);
+  const texto = inp.value.trim();
+  if(!texto) return;
+  inp.value = '';
+  const { error } = await sb.from('compras').insert({ texto: texto.slice(0, 200), prazo, criado_por: cpNomeAtual() });
+  if(error){ alert('Erro ao adicionar: ' + error.message); inp.value = texto; return; }
+  carregarCompras();
+}
+
+async function alternarCompra(id, comprado){
+  const { error } = await sb.from('compras').update({
+    comprado,
+    comprado_em: comprado ? new Date().toISOString() : null,
+    comprado_por: comprado ? cpNomeAtual() : null
+  }).eq('id', id);
+  if(error){ alert('Erro: ' + error.message); return; }
+  carregarCompras();
+}
+
+async function moverCompra(id, prazo){
+  const { error } = await sb.from('compras').update({ prazo }).eq('id', id);
+  if(error){ alert('Erro: ' + error.message); return; }
+  carregarCompras();
+}
+
+async function editarCompra(id){
+  const it = comprasItens.find(x => x.id === id);
+  if(!it) return;
+  const novo = prompt('Editar item', it.texto);
+  if(novo === null) return;
+  const texto = novo.trim();
+  if(!texto || texto === it.texto) return;
+  const { error } = await sb.from('compras').update({ texto: texto.slice(0, 200) }).eq('id', id);
+  if(error){ alert('Erro: ' + error.message); return; }
+  carregarCompras();
+}
+
+async function removerCompra(id){
+  const it = comprasItens.find(x => x.id === id);
+  if(!it) return;
+  if(!confirm('Remover "' + it.texto + '"? Some para os dois.')) return;
+  const { error } = await sb.from('compras').delete().eq('id', id);
+  if(error){ alert('Erro: ' + error.message); return; }
+  carregarCompras();
+}
+
 // ===== Orçamento 2027 (visão adicional, só leitura) =====
 // Compara Realizado 2026 (lançamentos) com Orçado 2027 (tabela orcamento_2027, importada da planilha).
 const O27_DONOS = ['Casa', 'Matheus', 'Michelle'];
@@ -3039,6 +3200,8 @@ const o27Tot = a => a.reduce((s, v) => s + v, 0);
 const o27Loc = (a, b) => String(a).localeCompare(String(b), 'pt-BR');
 
 async function carregarOrc27(){
+  await garantirPerfil();
+  o27AjustarSelectCategoria();
   const tbody = document.getElementById('o27-tbody');
   if(!o27Carregado) tbody.innerHTML = '<tr><td style="text-align:center;color:var(--muted);">Carregando...</td></tr>';
 
@@ -3054,29 +3217,39 @@ async function carregarOrc27(){
     sb.from('config').select('chave, valor')
   ]);
 
-  let raw = [];
-  const PAGE = 1000;
-  for(let from = 0; ; from += PAGE){
-    const { data: pagina, error: ep } = await sb.from('lancamentos')
-      .select('fluxo, valor, moeda, data_hora, dono, observacao, categorias(nome, grupo)')
-      .gte('data_hora', DRE_ANO + '-01-01T00:00:00')
-      .lt('data_hora', (DRE_ANO + 1) + '-01-01T00:00:00')
-      .order('id')
-      .range(from, from + PAGE - 1);
-    if(ep){
-      tbody.innerHTML = '<tr><td style="color:var(--red);">Erro: ' + ep.message + '</td></tr>';
-      return;
-    }
-    raw = raw.concat(pagina);
-    if(pagina.length < PAGE) break;
+  // Realizado 2026 agregado por mês/dono/categoria (função do banco: Casa + dono do perfil, ou tudo p/ Matheus)
+  const { data: agg, error: ep } = await sb.rpc('orc27_realizado');
+  if(ep){
+    tbody.innerHTML = '<tr><td style="color:var(--red);">Erro: ' + ep.message + '</td></tr>';
+    return;
   }
-  o27Lancs = prepararLancDre(raw, cotRes.data || [], cfgRes.data || []);
+  const cot = cotRes.data || [], cfg = cfgRes.data || [];
+  o27Lancs = (agg || []).filter(r => !DRE_EXCLUIR_GRUPOS.includes(r.grupo)).map(r => {
+    const ch = DRE_ANO + '-' + String(r.mes).padStart(2, '0');
+    const brl = Number(r.total) * taxaCasaMes(r.moeda || 'BRL', ch, cot, cfg);
+    return { m: r.mes - 1, d: r.dono, f: r.fluxo, g: r.grupo, n: r.nome, s: r.fluxo === 'entrada' ? brl : -brl };
+  });
   o27Carregado = true;
   recalcularOrc27();
 }
 
+// Michelle enxerga só Casa + Michelle; Matheus enxerga os três.
+function o27Donos(){
+  return (perfilAtual && perfilAtual.nome === 'Michelle') ? ['Casa', 'Michelle'] : O27_DONOS;
+}
+function o27AjustarSelectCategoria(){
+  const sel = document.getElementById('o27-cat');
+  const restrito = !!perfilAtual && perfilAtual.nome === 'Michelle';
+  const atual = sel.value;
+  const opts = restrito
+    ? [['Todos', 'Casa + Michelle'], ['Casa', 'Casa'], ['Michelle', 'Michelle']]
+    : [['Todos', 'Todos'], ['Casa', 'Casa'], ['Matheus', 'Matheus'], ['Michelle', 'Michelle']];
+  sel.innerHTML = opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
+  sel.value = opts.some(o => o[0] === atual) ? atual : 'Todos';
+}
+
 function o27MontarModelo(cat){
-  const donos = cat === 'Todos' ? O27_DONOS : [cat];
+  const donos = cat === 'Todos' ? o27Donos() : [cat];
   const folhas = {};
   const get = (f, g, n) => {
     const k = f + '|' + g + '|' + n;
@@ -3144,8 +3317,8 @@ function renderizarTabelaO27(){
   if(!o27Modelo) return;
   const todos = o27Modelo.cat === 'Todos';
   document.getElementById('o27-thead').innerHTML = '<tr><th>Descrição</th><th>Realizado 2026</th><th class="o27-th-orc">Orçado 2027</th><th class="o27-th-delta">Δ</th>' +
-    (todos ? '<th class="o27-th-dono">Casa</th><th class="o27-th-dono">Matheus</th><th class="o27-th-dono">Michelle</th>' : '') + '</tr>';
-  document.getElementById('o27-table').style.minWidth = todos ? '600px' : '';
+    (todos ? o27Donos().map(d => `<th class="o27-th-dono">${d}</th>`).join('') : '') + '</tr>';
+  document.getElementById('o27-table').style.minWidth = todos ? (o27Donos().length === 3 ? '600px' : '520px') : '';
 
   o27Refs = [];
   const ref = p => { o27Refs.push(p); return o27Refs.length - 1; };
@@ -3153,7 +3326,7 @@ function renderizarTabelaO27(){
   const cels = (no, fluxo) => {
     const real = o27Tot(no.real), orc = o27Tot(no.orc);
     return `<td>${fmtDre(real)}</td><td>${fmtDre(orc)}</td><td style="white-space:nowrap;">${o27Delta(orc, real, fluxo)}</td>` +
-      (todos ? O27_DONOS.map(d => `<td>${fmtDre(no.orcDono[d])}</td>`).join('') : '');
+      (todos ? o27Donos().map(d => `<td>${fmtDre(no.orcDono[d])}</td>`).join('') : '');
   };
 
   let html = '';
@@ -3177,7 +3350,7 @@ function renderizarTabelaO27(){
   });
   const rr = o27Tot(res.real), ro = o27Tot(res.orc);
   html += `<tr class="o27-res"><td>Resultado</td><td>${fmtDre(rr)}</td><td>${fmtDre(ro)}</td><td style="white-space:nowrap;">${o27Delta(ro, rr, 'entrada')}</td>` +
-    (todos ? O27_DONOS.map(d => `<td>${fmtDre(res.orcDono[d])}</td>`).join('') : '') + '</tr>';
+    (todos ? o27Donos().map(d => `<td>${fmtDre(res.orcDono[d])}</td>`).join('') : '') + '</tr>';
   document.getElementById('o27-tbody').innerHTML = html;
 }
 
@@ -5434,7 +5607,7 @@ function aplicarRestricaoPerfil(){
   document.querySelectorAll('.menu-nav .menu-section').forEach(sec => { sec.style.display = ''; });
 
   if(restrito){
-    const idsPermitidos = ['menu-btn-resumo', 'menu-btn-lancar', 'menu-btn-lancamentos', 'menu-btn-treinos', 'menu-btn-historico-treinos', 'menu-btn-analise', 'menu-btn-fatura-btg', 'menu-btn-ativos', 'menu-btn-posicao', 'menu-btn-historico'];
+    const idsPermitidos = ['menu-btn-resumo', 'menu-btn-lancar', 'menu-btn-lancamentos', 'menu-btn-treinos', 'menu-btn-historico-treinos', 'menu-btn-analise', 'menu-btn-fatura-btg', 'menu-btn-ativos', 'menu-btn-posicao', 'menu-btn-historico', 'menu-btn-orc27', 'menu-btn-compras'];
     document.querySelectorAll('.menu-nav button').forEach(btn => {
       if(!idsPermitidos.includes(btn.id)) btn.style.display = 'none';
     });
