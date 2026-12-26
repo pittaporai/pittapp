@@ -3858,7 +3858,9 @@ function atualizarGraficosDre(){
 // ---------- Casa (Acerto de Contas) ----------
 
 const CASA_RECEITA_MATHEUS = ['Salário', 'Benefício'];
-const CASA_RECEITA_MICHELLE = ['Salário', 'Consulta', 'Consultoria', 'Avaliação', 'Marmitas', 'Mima Café', 'Entradas Diversas'];
+// Contas do Matheus onde despesas da categoria Michelle viram repasse dela no Rateio Casa.
+const CASA_CONTAS_PAGAS_P_MICHELLE = ['Flash'];
+const CASA_RECEITA_MICHELLE =['Salário', 'Consulta', 'Consultoria', 'Avaliação', 'Marmitas', 'Mima Café', 'Entradas Diversas'];
 // Redutoras da receita Consulta da Michelle — só essas 3 subcategorias específicas
 // (não o grupo "Custos Nutri" inteiro, e sem "Empreender").
 const CASA_REDUTORES_MICHELLE = ['Aluguel de Sala', 'CRN', 'Software Nutrição'];
@@ -3938,7 +3940,7 @@ async function carregarCasa(){
   const PAGE = 1000;
   for(let from = 0; ; from += PAGE){
     const { data: pagina, error: erroPagina } = await sb.from('lancamentos')
-      .select('fluxo, valor, moeda, data_hora, dono, categorias(nome, grupo), contas(titular)')
+      .select('fluxo, valor, moeda, data_hora, dono, categorias(nome, grupo), contas(titular, nome)')
       .lte('data_hora', nowIso)
       .order('id')
       .range(from, from + PAGE - 1);
@@ -3957,7 +3959,7 @@ async function carregarCasa(){
 
   const porMes = {};
   function bucket(chave){
-    if(!porMes[chave]) porMes[chave] = { rendaMatheus: 0, receitaBrutaMichelle: 0, custoNegocioMichelle: 0, despesaCasa: 0, realMatheus: 0, realMichelle: 0 };
+    if(!porMes[chave]) porMes[chave] = { rendaMatheus: 0, receitaBrutaMichelle: 0, custoNegocioMichelle: 0, despesaCasa: 0, realMatheus: 0, realMichelle: 0, flashMichelle: 0 };
     return porMes[chave];
   }
 
@@ -3994,6 +3996,10 @@ async function carregarCasa(){
         d.michelleReceita[nome] = (d.michelleReceita[nome] || 0) + valorBRL;
       }
     } else if(l.fluxo === 'saida'){
+      // Despesa da Michelle paga em conta do Matheus (ex.: Flash): ele pagou, ela deve repassar.
+      if(l.dono === 'Michelle' && l.contas && CASA_CONTAS_PAGAS_P_MICHELLE.includes(l.contas.nome)){
+        m.flashMichelle += valorBRL;
+      }
       if(l.dono === 'Michelle' && CASA_REDUTORES_MICHELLE.includes(nome)){
         m.custoNegocioMichelle += valorBRL;
         const d = bucketDetalhe(chaveReal);
@@ -4025,15 +4031,16 @@ async function carregarCasa(){
 
   let acumulado = 0;
   const linhas = meses.map(chave => {
-    const m = porMes[chave] || { rendaMatheus: 0, receitaBrutaMichelle: 0, custoNegocioMichelle: 0, despesaCasa: 0, realMatheus: 0, realMichelle: 0 };
+    const m = porMes[chave] || { rendaMatheus: 0, receitaBrutaMichelle: 0, custoNegocioMichelle: 0, despesaCasa: 0, realMatheus: 0, realMichelle: 0, flashMichelle: 0 };
     const rendaMichelle = m.receitaBrutaMichelle - m.custoNegocioMichelle;
     const totalRenda = m.rendaMatheus + rendaMichelle;
     const pctMatheus = totalRenda > 0 ? (m.rendaMatheus / totalRenda) : 0.5;
     const rateadoMatheus = m.despesaCasa * pctMatheus;
     const ajusteCasa = ajusteCasaPorMes[chave] || 0;
-    const delta = rateadoMatheus + ajusteCasa - m.realMatheus;
+    // flashMichelle: Matheus pagou (Flash) despesa pessoal da Michelle → ela deve repassar, o que reduz o saldo.
+    const delta = rateadoMatheus + ajusteCasa - m.realMatheus - m.flashMichelle;
     acumulado += delta;
-    return { chave, ajusteCasa, despesaCasa: m.despesaCasa, rateadoMatheus, realMatheus: m.realMatheus, realMichelle: m.realMichelle, delta, acumulado, rendaMatheus: m.rendaMatheus, rendaMichelle, pctMatheus };
+    return { chave, ajusteCasa, flashMichelle: m.flashMichelle, despesaCasa: m.despesaCasa, rateadoMatheus, realMatheus: m.realMatheus, realMichelle: m.realMichelle, delta, acumulado, rendaMatheus: m.rendaMatheus, rendaMichelle, pctMatheus };
   });
 
   casaMeses = linhas;
@@ -4258,6 +4265,10 @@ function renderReceitaCasa(){
     htmlDespesa += linhaDesp('Despesa Casa', despesaCasa, realMatheus + realMichelle, 0, true);
     if(Math.abs(rateadaMatheus) >= 0.01 || Math.abs(realMatheus) >= 0.01 || Math.abs(ajusteCasa) >= 0.01) htmlDespesa += linhaDesp('Despesa Matheus', rateadaMatheus, realMatheus, ajusteCasa, false);
     if(Math.abs(rateadaMichelle) >= 0.01 || Math.abs(realMichelle) >= 0.01 || Math.abs(ajusteCasa) >= 0.01) htmlDespesa += linhaDesp('Despesa Michelle', rateadaMichelle, realMichelle, -ajusteCasa, false);
+    const flashM = linha ? (linha.flashMichelle || 0) : 0;
+    if(Math.abs(flashM) >= 0.01){
+      htmlDespesa += `<tr><td style="padding-left:14px;">Flash pago p/ Michelle</td><td style="text-align:right;">–</td><td style="text-align:right;">${fmtDre(flashM)}</td><td style="text-align:right;">–</td>${celDelta(flashM)}</tr>`;
+    }
     despesaTbody.innerHTML = htmlDespesa;
   }
 }
